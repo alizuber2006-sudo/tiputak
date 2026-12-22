@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+.pytest_cache/
+
+# Rebuilt by our scripts, so not stored in Git
+data/raw/
+data/processed/
+
+# Practice labels, not used by the project
+data/labels/practice_reviews.csv
