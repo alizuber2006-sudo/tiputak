@@ -1,2 +1,8 @@
+# Everything the app needs.
 pandas>=2.2,<3
-pytest>=8,<10
+scikit-learn==1.10.0  # must match the version that saved models/baseline.joblib
+streamlit>=1.40,<2
+fastapi>=0.115,<1
+uvicorn>=0.30,<1
+python-multipart>=0.0.18
+rapidocr-onnxruntime>=1.4,<2

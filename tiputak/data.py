@@ -11,6 +11,8 @@ RAW_FILE = ROOT / "data" / "raw" / "SMSSpamCollection"
 DRAFT_FILE = ROOT / "data" / "labels" / "draft_labels.csv"
 REVIEWED_FILE = ROOT / "data" / "labels" / "reviewed_labels.csv"
 DATASET_FILE = ROOT / "data" / "processed" / "messages.csv"
+SPLIT_FILE = ROOT / "data" / "labels" / "splits.csv"
+COLLECTED_FILE = ROOT / "data" / "labels" / "collected_messages.csv"
 
 LABELS = ["scam", "spam", "legit", "unsure"]
 

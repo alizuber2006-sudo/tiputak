@@ -1,0 +1,14 @@
+[browser]
+gatherUsageStats = false
+
+[client]
+showErrorDetails = "none"
+toolbarMode = "minimal"
+
+[server]
+maxUploadSize = 5
+
+[theme]
+base = "light"
+primaryColor = "#0f5c5c"
+textColor = "#1c2526"

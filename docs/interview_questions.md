@@ -1,0 +1,33 @@
+# Interview practice
+
+Answer each question yourself before checking it with someone.
+
+**Stage 3: rules**
+1. Why does "Never share your OTP" not trigger the OTP rule, when "Send me your OTP" does?
+2. How can you spot a fake bank link without opening it?
+3. What are rules better at than the model, and what are they worse at?
+
+**Stage 4: website**
+1. How does the page decide which words to highlight?
+2. Why must a pasted message be escaped before it is shown on the page?
+3. When should the page say "Not sure" instead of "Low risk"?
+
+**Stage 5: Malaysian data**
+1. Why did we add everyday Malay sentences that are not scams?
+2. Why must messages from one conversation stay in the same split?
+3. Why did we leave out the made-up messages from OfferCheck?
+
+**Stage 6: transformer**
+1. What can a transformer learn that TF-IDF cannot?
+2. How did we make the comparison fair?
+3. Which model would you use on this website, and why?
+
+**Stage 7: API and Docker**
+1. Why do the website and the API share `analyzer.py`?
+2. What does Docker solve that `requirements.txt` does not?
+3. How does the API avoid storing users' messages?
+
+**Stage 8: screenshots**
+1. Why does the user get to correct the text before it is checked?
+2. Why do we limit both the file size and the number of pixels?
+3. What kinds of screenshot would you expect the reader to get wrong?

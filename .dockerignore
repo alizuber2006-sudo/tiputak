@@ -1,0 +1,9 @@
+*
+!requirements.txt
+!app.py
+!api.py
+!tiputak/
+!.streamlit/
+!models/
+models/transformer/
+**/__pycache__/

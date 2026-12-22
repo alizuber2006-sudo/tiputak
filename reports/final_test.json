@@ -1,0 +1,229 @@
+{
+  "messages": 1254,
+  "scams": 66,
+  "baseline_uci_only": {
+    "precision": 0.53125,
+    "recall": 0.7727272727272727,
+    "f1": 0.6296296296296297,
+    "false_alarm_rate": 0.03787878787878788,
+    "accuracy": 0.9521531100478469,
+    "caught_scams": 51,
+    "missed_scams": 15,
+    "false_alarms": 45,
+    "correctly_not_flagged": 1143,
+    "flagged_by_source": {
+      "malay_everyday legit": {
+        "flagged": 0,
+        "total": 200
+      },
+      "malaysian_jobs legit": {
+        "flagged": 5,
+        "total": 17
+      },
+      "malaysian_jobs scam": {
+        "flagged": 2,
+        "total": 17
+      },
+      "uci legit": {
+        "flagged": 3,
+        "total": 907
+      },
+      "uci scam": {
+        "flagged": 49,
+        "total": 49
+      },
+      "uci spam": {
+        "flagged": 37,
+        "total": 64
+      }
+    }
+  },
+  "baseline_ms_per_message": 0.020561606119694324,
+  "baseline": {
+    "precision": 0.5925925925925926,
+    "recall": 0.7272727272727273,
+    "f1": 0.6530612244897959,
+    "false_alarm_rate": 0.027777777777777776,
+    "accuracy": 0.9593301435406698,
+    "caught_scams": 48,
+    "missed_scams": 18,
+    "false_alarms": 33,
+    "correctly_not_flagged": 1155,
+    "flagged_by_source": {
+      "malay_everyday legit": {
+        "flagged": 0,
+        "total": 200
+      },
+      "malaysian_jobs legit": {
+        "flagged": 3,
+        "total": 17
+      },
+      "malaysian_jobs scam": {
+        "flagged": 0,
+        "total": 17
+      },
+      "uci legit": {
+        "flagged": 1,
+        "total": 907
+      },
+      "uci scam": {
+        "flagged": 48,
+        "total": 49
+      },
+      "uci spam": {
+        "flagged": 29,
+        "total": 64
+      }
+    }
+  },
+  "full_system": {
+    "precision": 0.6179775280898876,
+    "recall": 0.8333333333333334,
+    "f1": 0.7096774193548387,
+    "false_alarm_rate": 0.02861952861952862,
+    "accuracy": 0.9641148325358851,
+    "caught_scams": 55,
+    "missed_scams": 11,
+    "false_alarms": 34,
+    "correctly_not_flagged": 1154,
+    "flagged_by_source": {
+      "malay_everyday legit": {
+        "flagged": 0,
+        "total": 200
+      },
+      "malaysian_jobs legit": {
+        "flagged": 3,
+        "total": 17
+      },
+      "malaysian_jobs scam": {
+        "flagged": 7,
+        "total": 17
+      },
+      "uci legit": {
+        "flagged": 3,
+        "total": 907
+      },
+      "uci scam": {
+        "flagged": 48,
+        "total": 49
+      },
+      "uci spam": {
+        "flagged": 28,
+        "total": 64
+      }
+    }
+  },
+  "full_system_high_only": {
+    "precision": 0.8545454545454545,
+    "recall": 0.7121212121212122,
+    "f1": 0.7768595041322314,
+    "false_alarm_rate": 0.006734006734006734,
+    "accuracy": 0.9784688995215312,
+    "caught_scams": 47,
+    "missed_scams": 19,
+    "false_alarms": 8,
+    "correctly_not_flagged": 1180,
+    "flagged_by_source": {
+      "malay_everyday legit": {
+        "flagged": 0,
+        "total": 200
+      },
+      "malaysian_jobs legit": {
+        "flagged": 0,
+        "total": 17
+      },
+      "malaysian_jobs scam": {
+        "flagged": 1,
+        "total": 17
+      },
+      "uci legit": {
+        "flagged": 0,
+        "total": 907
+      },
+      "uci scam": {
+        "flagged": 46,
+        "total": 49
+      },
+      "uci spam": {
+        "flagged": 8,
+        "total": 64
+      }
+    }
+  },
+  "levels": {
+    "malay_everyday legit": {
+      "high": 0,
+      "low": 148,
+      "medium": 0,
+      "not_sure": 52
+    },
+    "malaysian_jobs legit": {
+      "high": 0,
+      "low": 13,
+      "medium": 3,
+      "not_sure": 1
+    },
+    "malaysian_jobs scam": {
+      "high": 1,
+      "low": 9,
+      "medium": 6,
+      "not_sure": 1
+    },
+    "uci legit": {
+      "high": 0,
+      "low": 883,
+      "medium": 3,
+      "not_sure": 21
+    },
+    "uci scam": {
+      "high": 46,
+      "low": 1,
+      "medium": 2,
+      "not_sure": 0
+    },
+    "uci spam": {
+      "high": 8,
+      "low": 35,
+      "medium": 20,
+      "not_sure": 1
+    }
+  },
+  "transformer_ms_per_message": 29.3719317924463,
+  "transformer": {
+    "precision": 0.4954128440366973,
+    "recall": 0.8181818181818182,
+    "f1": 0.6171428571428571,
+    "false_alarm_rate": 0.046296296296296294,
+    "accuracy": 0.9465709728867624,
+    "caught_scams": 54,
+    "missed_scams": 12,
+    "false_alarms": 55,
+    "correctly_not_flagged": 1133,
+    "flagged_by_source": {
+      "malay_everyday legit": {
+        "flagged": 1,
+        "total": 200
+      },
+      "malaysian_jobs legit": {
+        "flagged": 10,
+        "total": 17
+      },
+      "malaysian_jobs scam": {
+        "flagged": 8,
+        "total": 17
+      },
+      "uci legit": {
+        "flagged": 1,
+        "total": 907
+      },
+      "uci scam": {
+        "flagged": 46,
+        "total": 49
+      },
+      "uci spam": {
+        "flagged": 43,
+        "total": 64
+      }
+    }
+  }
+}
