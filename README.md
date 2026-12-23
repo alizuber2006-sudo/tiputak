@@ -4,7 +4,7 @@ Paste a suspicious message in English or Malay and get a risk rating, the warnin
 
 **This is guidance, not a guarantee. It still misses some scams and wrongly flags some genuine company messages (see [Results](#results)).**
 
-![TipuTak? marking a fake parcel message as high risk](docs/demo.png)
+![Scam X-ray marking the tricks in a fake parcel message](docs/demo.png)
 
 ## How it works
 
@@ -16,6 +16,17 @@ Paste a suspicious message in English or Malay and get a risk rating, the warnin
 Users can also upload a screenshot. The text is read in the server's memory and shown for correction before it is checked.
 
 Everything runs on the computer that hosts the app. Messages are not stored, and links are never opened.
+
+## Scam X-ray
+
+After each check, the page shows the original message with every trick coloured **and** labelled: urgency, authority or impersonation, fear or threat, greed or reward, request for money or details, and suspicious link. Tap a phrase, or read the list below it, to see what the trick means and what to do, in English or Malay.
+
+It gives two separate answers:
+
+- **Warning signs found**: phrases that matched our written rules, with their exact positions.
+- **Words that influenced the AI**: each word's TF-IDF value times its logistic regression weight. This explains the word model only, which is half of the AI. The other half looks at the overall meaning and cannot be shown word by word.
+
+If nothing is found, the page says so, and that this does not mean the message is safe. Pasted HTML is shown as plain text, and the display uses no JavaScript. X-ray does not change the risk rating: the scores and ratings of 5,539 messages were identical before and after it was added.
 
 ## Results
 
@@ -69,6 +80,25 @@ This set had been opened once before. It was not used to choose anything in the 
 
 Of the two it missed, one was a "wrong number" chat rated Low and the other was rated Not sure. The same author wrote the rules and this exam, so the real messages above are the fairer test.
 
+### Scam X-ray: finding each trick
+
+50 real messages (38 labelled scam, 8 genuine, 4 adverts) that were not used to write the rules, labelled before X-ray was run on them:
+
+| Trick | Right | Wrong | Missed | Precision | Recall | Recall in round 1 |
+|---|---|---|---|---|---|---|
+| Urgency | 3 | 2 | 1 | 60% | 75% | 30% |
+| Authority or impersonation | 10 | 1 | 4 | 91% | 71% | 7% |
+| Fear or threat | 10 | 0 | 6 | 100% | 62% | 25% |
+| Greed or reward | 4 | 1 | 7 | 80% | 36% | 17% |
+| Request for money or details | 12 | 0 | 7 | 100% | 63% | 11% |
+| Suspicious link | 21 | 1 | 2 | 95% | 91% | 33% |
+
+- **These are draft labels by an AI (Claude), which also wrote the rules.** A person has not checked them yet. Run `python -m tiputak.label_tricks` to label the messages yourself without seeing X-ray's answers, then `python -m tiputak.evaluate_xray`.
+- **One score changed after the first run.** Impersonation first scored 83% precision (2 wrong). We then fixed a bug, found with a made-up message, that marked a company name by itself. The other scores stayed the same.
+- **The counts are small**, so each score is rough. All 50 messages are in English. There were too few unseen real Malay messages to measure Malay.
+- **The link score is flattering.** The dataset hides every link, so we put a made-up link to an unknown site in its place.
+- **Round 1** used a different 50 messages, without that made-up link. It missed so much that we improved the rules using training messages, then tested on this new set.
+
 ## Limitations
 
 - **Genuine company notices are often flagged**, as shown above. There are few public examples of real ones to learn from.
@@ -76,6 +106,7 @@ Of the two it missed, one was a "wrong number" chat rated Low and the other was 
 - **Quiet scams are hard.** A "wrong number" or romance scam can look like a normal chat at first.
 - **Many labels come from AI.** The scam reports were labelled by their publishers with help from AI, and Claude labelled the 642 UCI spam messages using [the label guide](docs/label_guide.md). Some are wrong: we found genuine receipts labelled as scams.
 - **More than half of the new training messages were written by AI** (17,116 of 31,016). They come from Scam Shield, are used only for training, and never count in the real-message results.
+- **X-ray misses tricks**, especially rewards, unusual spelling such as "P.AY.P.A.L", and brands that are not on its list. It can also mark a genuine company's link or wording.
 - **No scam type is shown.** The labels are not reliable enough yet.
 
 ## Mistakes and what they taught us
@@ -131,6 +162,7 @@ Full numbers are in [reports/](reports/). `python -m tiputak.train_transformer` 
 ```powershell
 python -m tiputak.review_labels   # check the draft labels
 python -m tiputak.add_message     # add a real message, with personal details removed
+python -m tiputak.label_tricks    # label tricks to test the Scam X-ray
 ```
 
 ## Deploy for free

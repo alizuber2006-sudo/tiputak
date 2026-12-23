@@ -1,0 +1,48 @@
+{
+  "messages": 50,
+  "labelled_by_person": 0,
+  "tricks": {
+    "urgency": {
+      "right": 3,
+      "wrong": 0,
+      "missed": 7,
+      "precision": 1.0,
+      "recall": 0.3
+    },
+    "authority": {
+      "right": 1,
+      "wrong": 0,
+      "missed": 13,
+      "precision": 1.0,
+      "recall": 0.07142857142857142
+    },
+    "fear": {
+      "right": 3,
+      "wrong": 0,
+      "missed": 9,
+      "precision": 1.0,
+      "recall": 0.25
+    },
+    "reward": {
+      "right": 2,
+      "wrong": 1,
+      "missed": 10,
+      "precision": 0.6666666666666666,
+      "recall": 0.16666666666666666
+    },
+    "request": {
+      "right": 1,
+      "wrong": 1,
+      "missed": 8,
+      "precision": 0.5,
+      "recall": 0.1111111111111111
+    },
+    "link": {
+      "right": 5,
+      "wrong": 4,
+      "missed": 10,
+      "precision": 0.5555555555555556,
+      "recall": 0.3333333333333333
+    }
+  }
+}

@@ -2,6 +2,7 @@
 
 import re
 import unicodedata
+from dataclasses import asdict
 from functools import lru_cache
 from threading import Lock
 
@@ -19,6 +20,7 @@ from tiputak.rules import (
     rule_level,
     total_points,
 )
+from tiputak.xray import find_ai_words, find_tricks
 
 MAX_CHARACTERS = 3000
 LOADING = Lock()
@@ -129,6 +131,7 @@ def merge_spans(spans: list[tuple[int, int]]) -> list[list[int]]:
 
 def analyze(text: str) -> dict:
     """Return the risk level, reasons, highlights and next steps. Saves nothing."""
+    original = text
     text = tidy(text)
     if not text:
         raise ValueError("The message is empty")
@@ -158,4 +161,9 @@ def analyze(text: str) -> dict:
         "reasons": [REASONS[language][name] for name in names],
         "next_steps": next_steps(level, language),
         "disclaimer": DISCLAIMER[language],
+        "xray": {
+            "text": original,  # positions below refer to this exact text
+            "tricks": [asdict(trick) for trick in find_tricks(original)],
+            "ai_words": find_ai_words(original, model.words),
+        },
     }

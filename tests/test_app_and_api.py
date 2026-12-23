@@ -50,3 +50,32 @@ def test_website_shows_a_result_and_escapes_the_message():
     shown = " ".join(str(block.proto) for block in page.get("html"))
     assert "High risk" in shown
     assert "<script>" not in shown
+
+
+def check_on_page(message):
+    page = AppTest.from_file(str(ROOT / "app.py"), default_timeout=60).run()
+    page.text_area[0].set_value(message)
+    [button for button in page.button if button.label == "Check message"][0].click().run()
+    assert not page.exception
+    return page
+
+
+def test_rules_and_ai_words_have_separate_headings():
+    page = check_on_page("URGENT! You have won RM500. Send me your OTP to claim the prize")
+    headings = [heading.value for heading in page.subheader]
+    assert "Warning signs found" in headings
+    assert "Words that influenced the AI" in headings
+
+
+def test_nothing_found_does_not_mean_safe():
+    page = check_on_page("Hi, are we still meeting for lunch tomorrow? I can pick you up at 12.")
+    shown = " ".join(block.value for block in page.markdown)
+    assert "no known tricks" in shown
+    assert "does not mean it is safe" in shown
+
+
+def test_api_returns_the_xray():
+    text = "Akaun anda digantung 🎉 hantar nombor TAC"
+    xray = TestClient(app).post("/check", json={"text": text}).json()["xray"]
+    assert xray["text"] == text
+    assert {"fear", "request"} <= {trick["name"] for trick in xray["tricks"]}

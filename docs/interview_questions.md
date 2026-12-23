@@ -36,3 +36,11 @@ Answer each question yourself before checking it with someone.
 1. The first version had 83% recall on its test, then caught 23% of modern scams. How can both be true?
 2. Why did we cut names and dates out of half of the normal training messages?
 3. Why may AI-written messages be used for training, but not to report accuracy on real messages?
+
+**Scam X-ray**
+1. Why should a rule match never be shown as the AI's reasoning?
+2. Why could adding a pattern to `rules.py` change a rating, even if the model stays the same?
+3. Why must positions be mapped back to the original text?
+4. Why does "Words that influenced the AI" explain only part of the score?
+5. Why is escaping the message needed even though the page uses no JavaScript?
+6. Why did the second evaluation need 50 new messages?

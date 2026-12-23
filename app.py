@@ -6,6 +6,8 @@ import streamlit as st
 
 from tiputak.analyzer import MAX_CHARACTERS, analyze, get_ready
 from tiputak.ocr import read_screenshot
+from tiputak.xray_text import XRAY_WORDS
+from tiputak.xray_view import ai_words_html, make_style, warning_signs_html
 
 PAGE = {
     "English": {
@@ -14,7 +16,7 @@ PAGE = {
         "check": "Check message",
         "checking": "Checking...",
         "loading": "Getting ready... The very first time, this downloads about 490 MB.",
-        "examples": "Try an example",
+        "examples": "Try a made-up example",
         "upload": "Use a screenshot instead",
         "upload_label": "PNG, JPG or WebP, up to 5 MB",
         "read": "Read text from screenshot",
@@ -22,8 +24,6 @@ PAGE = {
         "no_text": "We could not find any text in that image.",
         "bad_image": "We could not read that image. Try a PNG, JPG or WebP under 5 MB.",
         "empty": "Paste a message first.",
-        "why": "Warning signs",
-        "marked": "Your message, with the warning signs marked",
         "next": "What to do next",
         "privacy": "We do not save your message. Links are never opened.",
     },
@@ -33,7 +33,7 @@ PAGE = {
         "check": "Semak mesej",
         "checking": "Sedang menyemak...",
         "loading": "Sedang bersedia... Kali pertama, ini memuat turun kira-kira 490 MB.",
-        "examples": "Cuba contoh",
+        "examples": "Cuba contoh rekaan",
         "upload": "Guna tangkapan skrin",
         "upload_label": "PNG, JPG atau WebP, sehingga 5 MB",
         "read": "Baca teks daripada tangkapan skrin",
@@ -41,8 +41,6 @@ PAGE = {
         "no_text": "Kami tidak menemui teks dalam imej itu.",
         "bad_image": "Kami tidak dapat membaca imej itu. Cuba PNG, JPG atau WebP bawah 5 MB.",
         "empty": "Tampal mesej dahulu.",
-        "why": "Tanda amaran",
-        "marked": "Mesej anda, dengan tanda amaran yang ditandakan",
         "next": "Apa yang perlu dibuat",
         "privacy": "Kami tidak menyimpan mesej anda. Pautan tidak akan dibuka.",
     },
@@ -67,26 +65,34 @@ STYLE = """
 .block-container {max-width: 42rem; padding-top: 2.5rem;}
 .stButton button {min-height: 2.75rem;}
 .risk {padding: 1rem 1.25rem; border-radius: .5rem; font-size: 1.6rem; font-weight: 700;}
-.message {white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.7;}
-.message mark {background: #ffe08a; color: inherit; padding: .1rem .15rem; border-radius: .2rem;}
 </style>
 """
-
-
-def highlighted_html(text: str, spans: list[list[int]]) -> str:
-    """Mark the warning signs. Escaping stops a message from running code on the page."""
-    parts, position = [], 0
-    for start, end in spans:
-        parts.append(html.escape(text[position:start]))
-        parts.append(f"<mark>{html.escape(text[start:end])}</mark>")
-        position = end
-    parts.append(html.escape(text[position:]))
-    return f'<div class="message">{"".join(parts)}</div>'
 
 
 def use_example(name: str) -> None:
     st.session_state.message = EXAMPLES[name]
     st.session_state.pop("result", None)
+
+
+def show_xray(result: dict) -> None:
+    """Show the rule matches and the AI's words as two separate answers."""
+    xray, language = result["xray"], result["language"]
+    words = XRAY_WORDS[language]
+
+    st.subheader(words["signs"])
+    if xray["tricks"]:
+        st.caption(words["signs_note"])
+        st.html(warning_signs_html(xray, language))
+    else:
+        flagged = result["level"] in ("medium", "high")
+        st.write(words["none_flagged" if flagged else "none"])
+
+    st.subheader(words["ai"])
+    if xray["ai_words"]:
+        st.html(ai_words_html(xray, language))
+        st.caption(words["ai_note"])
+    else:
+        st.write(words["ai_none"])
 
 
 def show_result(result: dict, words: dict) -> None:
@@ -96,18 +102,13 @@ def show_result(result: dict, words: dict) -> None:
         f"{html.escape(result['level_text'])}</div>"
     )
     st.caption(result["disclaimer"])
-    if result["reasons"]:
-        st.subheader(words["why"])
-        st.markdown("\n".join(f"- {reason}" for reason in result["reasons"]))
-    if result["highlights"]:
-        st.subheader(words["marked"])
-        st.html(highlighted_html(result["text"], result["highlights"]))
+    show_xray(result)
     st.subheader(words["next"])
     st.markdown("\n".join(f"{i}. {step}" for i, step in enumerate(result["next_steps"], 1)))
 
 
 st.set_page_config(page_title="TipuTak?", page_icon="🔎")
-st.html(STYLE)
+st.html(STYLE + make_style())
 language = st.radio("Language / Bahasa", list(PAGE), horizontal=True)
 words = PAGE[language]
 
