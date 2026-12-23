@@ -3,7 +3,9 @@
 !app.py
 !api.py
 !tiputak/
+!pages/
 !.streamlit/
+.streamlit/secrets.toml
 !models/
 models/transformer/
 **/__pycache__/

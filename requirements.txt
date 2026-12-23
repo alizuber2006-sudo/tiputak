@@ -10,3 +10,5 @@ rapidocr-onnxruntime>=1.4,<2
 onnxruntime>=1.18,<2
 tokenizers>=0.20
 huggingface_hub>=0.25
+# The Scam Simulator's AI. Without an API key, the simulator uses its script instead.
+anthropic>=2.25,<3

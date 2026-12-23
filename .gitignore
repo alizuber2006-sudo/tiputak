@@ -9,3 +9,7 @@ models/transformer/
 
 # Practice labels, not used by the project
 data/labels/practice_reviews.csv
+
+# Your private API key
+.streamlit/secrets.toml
+.env

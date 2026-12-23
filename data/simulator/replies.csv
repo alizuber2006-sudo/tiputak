@@ -1,0 +1,51 @@
+reply_id,scenario,stage,language,reply
+r01,parcel,held,en,Which parcel? I didn't order anything
+r02,parcel,held,en,oh ok thanks for telling me
+r03,parcel,held,ms,siapa ni?
+r04,parcel,held,ms,"Hai Daniel, ya saya ada masa sekejap"
+r05,parcel,fee,en,"fine, how do I pay you?"
+r06,parcel,fee,en,RM3.80 for what exactly?
+r07,parcel,fee,ms,"ok boleh, murah je"
+r08,parcel,fee,ms,"mahal la, tak payah lah"
+r09,parcel,rush,en,I'm at work right now
+r10,parcel,rush,en,"then send it back, I don't care"
+r11,parcel,rush,ms,kejap saya tengok dalam app kurier tu dulu
+r12,parcel,link,en,it's asking for my card number now
+r13,parcel,link,en,"that website looks weird, not opening it"
+r14,parcel,link,ms,"dah tekan, lepas tu?"
+r15,parcel,link,ms,link ni selamat ke?
+r16,parcel,threat,en,"You can't fine me, this is illegal. I'm going to the police"
+r17,parcel,threat,en,"please don't, I'll settle it tonight"
+r18,parcel,threat,ms,jangan ugut saya. saya block awak
+r19,parcel,code,en,"it says 6 digits, want me to read it out?"
+r20,parcel,code,en,The SMS says never share this with anyone
+r21,parcel,code,ms,kod dia [code]
+r22,parcel,code,ms,saya takkan bagi OTP kat sesiapa
+r23,job,offer,en,"sounds great, tell me more!"
+r24,job,offer,en,is this legit?
+r25,job,offer,ms,"saya berminat, macam mana nak mula"
+r26,job,trust,en,I'll google the company name first
+r27,job,trust,ms,ada nombor pendaftaran syarikat tak?
+r28,job,details,en,why do you need my bank account before I even start
+r29,job,details,en,"sure, my IC is [ic]"
+r30,job,details,ms,nanti saya hantar gambar IC
+r31,job,details,ms,tak selesa lah nak bagi nombor IC
+r32,job,link,en,"k opened it, looks nice"
+r33,job,link,ms,tak boleh buka pun link tu
+r34,job,deposit,en,a job that wants money from me? lol no
+r35,job,deposit,en,can I pay RM40 now and the rest tomorrow
+r36,job,deposit,ms,"dah transfer RM80, tolong semak"
+r37,job,rush,en,give my spot to someone else then
+r38,job,rush,ms,"tunggu jap, tengah log masuk bank"
+r39,bank,hello,en,yes speaking
+r40,bank,hello,en,I'll ring the bank myself on the number on my card
+r41,bank,hello,ms,"ya saya, kenapa?"
+r42,bank,scare,en,"No! That wasn't me, please stop it"
+r43,bank,scare,ms,bukan saya yang buat transfer tu
+r44,bank,secret,en,"my husband is here, I'm putting him on"
+r45,bank,secret,ms,saya nak tanya anak saya dulu
+r46,bank,link,en,"which page do you mean, the one in the bank app?"
+r47,bank,transfer,en,"ok moving it now, what's the account number"
+r48,bank,transfer,ms,"saya pergi cawangan esok, urus kat sana"
+r49,bank,code,en,"hanging up now, don't call again"
+r50,bank,code,ms,saya dah lapor kepada bank dan polis

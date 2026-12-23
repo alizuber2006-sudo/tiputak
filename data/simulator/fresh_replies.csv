@@ -1,0 +1,31 @@
+reply_id,scenario,stage,language,reply
+f01,parcel,held,en,wrong number mate
+f02,parcel,held,ms,bungkusan dari mana ye
+f03,parcel,fee,en,I already paid shipping when I ordered though
+f04,parcel,fee,ms,nak bayar kat mana
+f05,parcel,fee,en,Send me your bank details and I'll do it after lunch
+f06,parcel,rush,ms,"sabar boleh tak, saya tengah memandu"
+f07,parcel,rush,en,"whatever, keep it"
+f08,parcel,link,en,"page is up, do I put my name first?"
+f09,parcel,link,ms,telefon saya kata laman ni bahaya
+f10,parcel,link,en,"nice try, I only use the real app"
+f11,parcel,threat,ms,awak ni scammer kan? saya screenshot hantar kat polis
+f12,parcel,threat,en,omg ok ok let me get my card
+f13,parcel,code,en,"nothing came through yet, can you resend"
+f14,parcel,code,ms,nombor tu 6 angka kan? sekejap saya bacakan
+f15,job,offer,ms,gaji RM300 sehari? biar betul
+f16,job,offer,en,"not looking for a job, thanks"
+f17,job,trust,en,my cousin got scammed by something like this
+f18,job,trust,ms,ok saya percaya
+f19,job,details,en,I'd rather bring my documents to your office
+f20,job,details,ms,akaun saya bank lain boleh ke? nanti saya bagi
+f21,job,link,en,"Not on my phone, sorry"
+f22,job,deposit,ms,"duit takde sekarang, gaji masuk baru saya bayar"
+f23,job,deposit,en,Take it out of my first salary instead
+f24,job,rush,en,"stop spamming me, you're blocked"
+f25,bank,hello,ms,dari bank mana ni
+f26,bank,scare,en,"oh my god, how did they get in?!"
+f27,bank,secret,en,why can't I tell my wife
+f28,bank,link,ms,"jap saya bukak, line slow"
+f29,bank,transfer,en,all of it? even my fixed deposit?
+f30,bank,code,en,"It says the code is for a transfer, not a cancellation. Bye."

@@ -3,6 +3,7 @@ gatherUsageStats = false
 
 [client]
 showErrorDetails = "none"
+showSidebarNavigation = false
 toolbarMode = "minimal"
 
 [server]

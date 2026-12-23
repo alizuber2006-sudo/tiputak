@@ -12,6 +12,7 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY .streamlit .streamlit
 COPY models/scam_model.joblib models/scam_model.joblib
 COPY tiputak tiputak
+COPY pages pages
 COPY app.py api.py ./
 
 RUN useradd --create-home appuser

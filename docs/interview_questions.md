@@ -53,3 +53,11 @@ Answer each question yourself before checking it with someone.
 5. The letter model did worse alone. Why can it still be in the chosen version?
 6. Why did the locked group include disguises that were never used in training?
 7. The new model catches more scams but flags more safe messages with typos. How would you decide if that is worth it?
+
+**Scam Simulator**
+1. Why should the code calculate the score instead of the AI?
+2. Why mask an OTP before it reaches the AI, rather than asking the AI to ignore it?
+3. How can the scammer's answers stay relevant if the AI that writes them never sees the reply?
+4. The word rules matched 50 of 50 replies, then 10 of 30. Which number would you report, and why?
+5. Why does the simulator stop trying the AI after one failure in a chat?
+6. Why is a limit kept in the browser session not enough to control the cost?

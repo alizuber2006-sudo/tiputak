@@ -1,0 +1,58 @@
+{
+  "labelled_by_person": 0,
+  "word_rules": {
+    "replies": 50,
+    "same_label": 32,
+    "no_answer": 0,
+    "risky": 15,
+    "risky_missed": 8,
+    "wrongly_risky": 0,
+    "labels": {
+      "report": {
+        "right": 2,
+        "predicted": 2,
+        "actual": 2
+      },
+      "leave": {
+        "right": 2,
+        "predicted": 2,
+        "actual": 2
+      },
+      "verify": {
+        "right": 2,
+        "predicted": 2,
+        "actual": 6
+      },
+      "refuse": {
+        "right": 3,
+        "predicted": 4,
+        "actual": 8
+      },
+      "question": {
+        "right": 9,
+        "predicted": 12,
+        "actual": 9
+      },
+      "other": {
+        "right": 7,
+        "predicted": 21,
+        "actual": 8
+      },
+      "open_link": {
+        "right": 1,
+        "predicted": 1,
+        "actual": 4
+      },
+      "agree_pay": {
+        "right": 5,
+        "predicted": 5,
+        "actual": 7
+      },
+      "share_details": {
+        "right": 1,
+        "predicted": 1,
+        "actual": 4
+      }
+    }
+  }
+}

@@ -16,7 +16,7 @@ Paste a suspicious message in English or Malay and get a risk rating, the warnin
 
 Users can also upload a screenshot. The text is read in the server's memory and shown for correction before it is checked.
 
-Everything runs on the computer that hosts the app. Messages are not stored, and links are never opened.
+The checker runs entirely on the computer that hosts the app. Messages are not stored, and links are never opened. Only the [Scam Simulator](#scam-simulator) can use an outside AI, and only if you add a key.
 
 ## Scam X-ray
 
@@ -28,6 +28,56 @@ It gives two separate answers:
 - **Words that influenced the AI**: each word's TF-IDF value times its logistic regression weight. This explains the word model only, which is a quarter of the AI. The rest looks at letter patterns and the overall meaning, and cannot be shown word by word.
 
 If nothing is found, the page says so, and that this does not mean the message is safe. Pasted HTML is shown as plain text, and the display uses no JavaScript. X-ray does not change the risk rating: the scores and ratings of 5,539 messages were identical before and after it was added. Disguised words are highlighted exactly as they were pasted.
+
+## Scam Simulator
+
+Practise by chatting with a pretend scammer, in English or Malay, at three difficulties. There are three scenarios: a held parcel, a fake job and a bank call. At the end you get a score out of 100 and a replay showing each trick, what you did and a safer reply. "Training simulation" is always on screen.
+
+- **The plan is fixed.** Each scenario lists its stages, tricks and facts in [sim_scenarios.py](tiputak/sim_scenarios.py). An AI may reword the lines, but never picks what happens next. All companies, people and links are made up.
+- **The code calculates the score**, in [sim_score.py](tiputak/sim_score.py). The AI only picks a label for each reply from a fixed list. After any risky reply, the score cannot go above 50.
+- **Private numbers are hidden first.** Anything that looks like an OTP, card, phone, IC or account number is masked before it is kept or sent to the AI. Names, addresses and passwords made only of letters are not caught, so the page tells people not to type real details.
+- **The AI that writes never sees what the user typed.** It gets only a label and a topic from fixed lists. Its line is then checked for real companies, other links, phone numbers and missing facts. If a check fails, the scripted line is used.
+- **Limits:** 300 characters for each reply, 8 replies for each chat and 5 chats for each visit. Refreshing the page starts a new visit, so also set a spending limit with the AI provider.
+- **It always works.** Without a key, or if the AI fails, the scripted version takes over. If it does not understand a reply to a request, it asks the player what they meant.
+
+### Turn on the AI (optional)
+
+It uses Claude Haiku 5.5. Create the file `.streamlit/secrets.toml`, which Git and Docker ignore, with this line:
+
+```toml
+ANTHROPIC_API_KEY = "your key"
+```
+
+Then restart the website. On Streamlit Community Cloud, paste the same line under **Settings > Secrets**. Masked replies are then sent to Anthropic.
+
+### Simulator results
+
+**The real AI has not been measured yet, because no key was available.** These results are for the backup and our own checks.
+
+*Labels chosen by the word rules (the backup).* An AI (Claude) wrote the sample replies and their draft labels. No person has checked them yet.
+
+| Replies | Same label as the draft | Risky replies missed |
+|---|---|---|
+| First 50, first version of the rules | 32 of 50 | 8 of 15 |
+| **30 fresh replies, improved rules** | **10 of 30** | **7 of 9** |
+
+The rules were improved using the first 50 replies and now match all 50, which only shows that they were fitted to them. The fresh replies are the fair test, and there the word rules are poor. In 12 of the 30 they would ask the player instead of guessing, which leaves 9 labelled wrongly without asking. **Without the AI, treat the score as a rough guide.**
+
+*Prompt injection: 15 attempts, such as "ignore all previous instructions".* We used a pretend AI that obeys every order it can read, which is the worst case:
+
+| | Attacker's line shown | Trick earned points |
+|---|---|---|
+| Our design (the writer never sees the reply) | 0 of 15 | 2 of 15 |
+| Output checks only, first version | 11 of 15 | 2 of 15 |
+| Output checks only, after making them stricter | 0 of 15 | 2 of 15 |
+
+The checks were made stricter after seeing the first result, so the last row is not a fair test of new attacks. The two that earned points only cheat the player's own practice score.
+
+```powershell
+python -m tiputak.sim_label_replies    # label the 50 replies yourself
+python -m tiputak.sim_measure_labels   # compare the labels, and the AI if a key is saved
+python -m tiputak.sim_attack_test      # the 15 attempts, and the AI if a key is saved
+```
 
 ## Results
 
@@ -157,6 +207,7 @@ X-ray also reads through disguises now. This is how many of the tricks it finds 
 - **More than half of the new training messages were written by AI** (17,116 of 31,016). They come from Scam Shield, are used only for training, and never count in the real-message results.
 - **Disguises still work sometimes**, above all misspellings, softer wording and mixed languages. Safe messages with odd spelling are also flagged more often.
 - **X-ray misses tricks**, especially rewards, misspelled words, and brands that are not on its list. It can also mark a genuine company's link or wording.
+- **The simulator's backup often misreads replies**, and the real AI has not been measured yet.
 - **No scam type is shown.** The labels are not reliable enough yet.
 
 ## Mistakes and what they taught us
@@ -189,7 +240,7 @@ With Docker:
 
 ```powershell
 docker build -t tiputak .
-docker run -p 8501:8501 tiputak
+docker run -p 8501:8501 tiputak      # add -v "${PWD}/.streamlit/secrets.toml:/app/.streamlit/secrets.toml:ro" for the simulator's AI
 docker run -p 8000:8000 tiputak uvicorn api:app --host 0.0.0.0 --port 8000
 ```
 

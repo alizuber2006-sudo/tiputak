@@ -13,6 +13,7 @@ from tiputak.xray_view import ai_words_html, make_style, warning_signs_html
 PAGE = {
     "English": {
         "code": "en",
+        "practise": "Practise spotting scams",
         "intro": "Got a suspicious message? Paste it here to check for signs of a scam.",
         "label": "Message",
         "check": "Check message",
@@ -31,6 +32,7 @@ PAGE = {
     },
     "Bahasa Melayu": {
         "code": "ms",
+        "practise": "Berlatih mengesan scam",
         "intro": "Dapat mesej yang mencurigakan? Tampal di sini untuk menyemak tanda-tanda scam.",
         "label": "Mesej",
         "check": "Semak mesej",
@@ -119,6 +121,7 @@ words = PAGE[language]
 
 st.title("TipuTak?")
 st.write(words["intro"])
+st.page_link("pages/1_Scam_Simulator.py", label=words["practise"], icon="🎭")
 
 st.caption(words["examples"])
 for column, name in zip(st.columns(len(EXAMPLES)), EXAMPLES):

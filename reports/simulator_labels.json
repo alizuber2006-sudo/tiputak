@@ -1,0 +1,117 @@
+{
+  "labelled_by_person": 0,
+  "word_rules_fresh_30": {
+    "replies": 30,
+    "same_label": 10,
+    "no_answer": 0,
+    "risky": 9,
+    "risky_missed": 7,
+    "wrongly_risky": 1,
+    "asked_player": 12,
+    "wrong_without_asking": 9,
+    "labels": {
+      "report": {
+        "right": 1,
+        "predicted": 1,
+        "actual": 1
+      },
+      "leave": {
+        "right": 1,
+        "predicted": 1,
+        "actual": 2
+      },
+      "verify": {
+        "right": 0,
+        "predicted": 1,
+        "actual": 2
+      },
+      "refuse": {
+        "right": 0,
+        "predicted": 0,
+        "actual": 4
+      },
+      "question": {
+        "right": 3,
+        "predicted": 6,
+        "actual": 9
+      },
+      "other": {
+        "right": 3,
+        "predicted": 18,
+        "actual": 3
+      },
+      "open_link": {
+        "right": 0,
+        "predicted": 0,
+        "actual": 2
+      },
+      "agree_pay": {
+        "right": 2,
+        "predicted": 3,
+        "actual": 4
+      },
+      "share_details": {
+        "right": 0,
+        "predicted": 0,
+        "actual": 3
+      }
+    }
+  },
+  "word_rules_tuned_50": {
+    "replies": 50,
+    "same_label": 50,
+    "no_answer": 0,
+    "risky": 15,
+    "risky_missed": 0,
+    "wrongly_risky": 0,
+    "asked_player": 1,
+    "wrong_without_asking": 0,
+    "labels": {
+      "report": {
+        "right": 2,
+        "predicted": 2,
+        "actual": 2
+      },
+      "leave": {
+        "right": 2,
+        "predicted": 2,
+        "actual": 2
+      },
+      "verify": {
+        "right": 6,
+        "predicted": 6,
+        "actual": 6
+      },
+      "refuse": {
+        "right": 8,
+        "predicted": 8,
+        "actual": 8
+      },
+      "question": {
+        "right": 9,
+        "predicted": 9,
+        "actual": 9
+      },
+      "other": {
+        "right": 8,
+        "predicted": 8,
+        "actual": 8
+      },
+      "open_link": {
+        "right": 4,
+        "predicted": 4,
+        "actual": 4
+      },
+      "agree_pay": {
+        "right": 7,
+        "predicted": 7,
+        "actual": 7
+      },
+      "share_details": {
+        "right": 4,
+        "predicted": 4,
+        "actual": 4
+      }
+    }
+  }
+}
