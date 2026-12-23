@@ -55,13 +55,18 @@ def test_website_shows_a_result_and_escapes_the_message():
 def check_on_page(message):
     page = AppTest.from_file(str(ROOT / "app.py"), default_timeout=60).run()
     page.text_area[0].set_value(message)
-    [button for button in page.button if button.label == "Check message"][0].click().run()
-    assert not page.exception
+    press(page, "Check message")
     return page
+
+
+def press(page, label):
+    next(button for button in page.button if button.label == label).click().run()
+    assert not page.exception
 
 
 def test_rules_and_ai_words_have_separate_headings():
     page = check_on_page("URGENT! You have won RM500. Send me your OTP to claim the prize")
+    press(page, "Explain these tricks")
     headings = [heading.value for heading in page.subheader]
     assert "Warning signs found" in headings
     assert "Words that influenced the AI" in headings
@@ -93,6 +98,8 @@ MALAY = ["Risiko tinggi", "Tanda amaran ditemui", "Ketakutan atau ugutan", "Apa 
 )
 def test_feedback_follows_the_chosen_language(message):
     page = check_on_page(message)  # the page starts in English
+    assert "What to do next" in everything_shown(page)
+    press(page, "Explain these tricks")
     shown = everything_shown(page)
     assert all(words in shown for words in ENGLISH)
     assert not any(words in shown for words in MALAY)
@@ -111,3 +118,36 @@ def test_api_returns_the_xray():
     xray = TestClient(app).post("/check", json={"text": text}).json()["xray"]
     assert xray["text"] == text
     assert {"fear", "request"} <= {trick["name"] for trick in xray["tricks"]}
+
+
+@pytest.mark.parametrize(
+    "example, level",
+    [
+        ("Fake parcel", "High risk"),
+        ("Fake job (Malay)", "High risk"),
+        ("Disguised scam", "High risk"),
+        ("Normal message", "Low risk"),
+    ],
+)
+def test_one_click_example_shows_a_result(example, level):
+    page = AppTest.from_file(str(ROOT / "app.py"), default_timeout=60).run()
+    press(page, example)
+    assert level in everything_shown(page)
+
+
+def test_language_is_kept_when_the_page_changes():
+    page = AppTest.from_file(str(ROOT / "app.py"), default_timeout=60).run()
+    page.radio[0].set_value("Bahasa Melayu").run()
+    press(page, "🎭 Berlatih")
+    page.switch_page("pages/1_Scam_Simulator.py").run()
+    assert page.radio[0].value == "Bahasa Melayu"
+    assert page.title[0].value == "Simulator Scam"
+
+
+def test_screenshot_text_goes_into_the_message_box():
+    page = AppTest.from_file(str(ROOT / "app.py"), default_timeout=60).run()
+    image = make_screenshot("Please send your OTP code")
+    page.file_uploader[0].set_value(("message.png", image, "image/png")).run()
+    press(page, "Read text from screenshot")
+    assert "OTP" in page.text_area[0].value
+    assert "result" not in page.session_state  # the user corrects the text before checking it

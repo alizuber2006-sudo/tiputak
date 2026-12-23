@@ -69,10 +69,10 @@ def message_html(text: str, tricks: list[Trick], language: str) -> str:
     return f'<div class="xray-text">{"".join(pieces)}</div>'
 
 
-def legend_html(language: str) -> str:
+def legend_html(language: str, names: list[str] = TRICKS) -> str:
     chips = "".join(
         f'<span class="xray-chip xray-{name}">{html.escape(TRICK_TEXT[language][name]["name"])}</span>'
-        for name in TRICKS
+        for name in names
     )
     return f'<div class="xray-legend">{chips}</div>'
 

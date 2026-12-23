@@ -5,6 +5,7 @@ The chat lives only in this visit's memory (st.session_state). It is never writt
 
 import streamlit as st
 
+from tiputak.language import choose_language
 from tiputak.sim_ai import Ask, connect, get_key
 from tiputak.sim_chat import (
     MAX_CHARACTERS,
@@ -25,7 +26,7 @@ PAGE = {
         "code": "en",
         "title": "Scam Simulator",
         "banner": "Training simulation. Nothing here is real.",
-        "back": "Check a real message",
+        "back": "Check or explain a real message",
         "intro": "Chat with a pretend scammer. At the end you get a score and see every trick they used.",
         "warning": "Do not type real details. If you are asked for a code or number, make one up.",
         "scenario": "Scenario",
@@ -75,7 +76,7 @@ After any risky reply, the score cannot go above 50. A label can be wrong, so tr
         "code": "ms",
         "title": "Simulator Scam",
         "banner": "Simulasi latihan (Training simulation). Semua di sini hanya rekaan.",
-        "back": "Semak mesej sebenar",
+        "back": "Semak atau terangkan mesej sebenar",
         "intro": "Berbual dengan scammer olok-olok. Di akhir nanti, anda dapat markah dan melihat setiap helah yang digunakan.",
         "warning": "Jangan taip maklumat sebenar. Jika diminta kod atau nombor, reka sahaja.",
         "scenario": "Senario",
@@ -193,7 +194,7 @@ def show_end(chat, words: dict) -> None:
 
 st.set_page_config(page_title="Scam Simulator - TipuTak?", page_icon="🎭")
 st.html("<style>.block-container {max-width: 42rem; padding-top: 4.5rem;}</style>" + SIM_STYLE + make_style())
-page_words = PAGE[st.radio("Language / Bahasa", list(PAGE), horizontal=True)]
+page_words = PAGE[choose_language(list(PAGE))]
 st.page_link("app.py", label=page_words["back"], icon="🔎")
 st.title(page_words["title"])
 st.html(f'<div class="sim-banner" role="note">{page_words["banner"]}</div>')
