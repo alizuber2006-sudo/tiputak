@@ -5,12 +5,14 @@ import html
 import streamlit as st
 
 from tiputak.analyzer import MAX_CHARACTERS, analyze, get_ready
+from tiputak.messages import DISCLAIMER, LEVELS, next_steps
 from tiputak.ocr import read_screenshot
 from tiputak.xray_text import XRAY_WORDS
 from tiputak.xray_view import ai_words_html, make_style, warning_signs_html
 
 PAGE = {
     "English": {
+        "code": "en",
         "intro": "Got a suspicious message? Paste it here to check for signs of a scam.",
         "label": "Message",
         "check": "Check message",
@@ -28,6 +30,7 @@ PAGE = {
         "privacy": "We do not save your message. Links are never opened.",
     },
     "Bahasa Melayu": {
+        "code": "ms",
         "intro": "Dapat mesej yang mencurigakan? Tampal di sini untuk menyemak tanda-tanda scam.",
         "label": "Mesej",
         "check": "Semak mesej",
@@ -74,10 +77,9 @@ def use_example(name: str) -> None:
     st.session_state.pop("result", None)
 
 
-def show_xray(result: dict) -> None:
+def show_xray(result: dict, language: str) -> None:
     """Show the rule matches and the AI's words as two separate answers."""
-    xray, language = result["xray"], result["language"]
-    words = XRAY_WORDS[language]
+    xray, words = result["xray"], XRAY_WORDS[language]
 
     st.subheader(words["signs"])
     if xray["tricks"]:
@@ -96,15 +98,18 @@ def show_xray(result: dict) -> None:
 
 
 def show_result(result: dict, words: dict) -> None:
-    background, colour = COLOURS[result["level"]]
+    """Show everything in the language chosen on the page, whatever language the message is in."""
+    level, language = result["level"], words["code"]
+    background, colour = COLOURS[level]
     st.html(
         f'<div class="risk" role="status" style="background:{background};color:{colour}">'
-        f"{html.escape(result['level_text'])}</div>"
+        f"{html.escape(LEVELS[language][level])}</div>"
     )
-    st.caption(result["disclaimer"])
-    show_xray(result)
+    st.caption(DISCLAIMER[language])
+    show_xray(result, language)
     st.subheader(words["next"])
-    st.markdown("\n".join(f"{i}. {step}" for i, step in enumerate(result["next_steps"], 1)))
+    steps = next_steps(level, language)
+    st.markdown("\n".join(f"{i}. {step}" for i, step in enumerate(steps, 1)))
 
 
 st.set_page_config(page_title="TipuTak?", page_icon="🔎")

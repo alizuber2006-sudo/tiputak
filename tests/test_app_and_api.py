@@ -74,6 +74,38 @@ def test_nothing_found_does_not_mean_safe():
     assert "does not mean it is safe" in shown
 
 
+def everything_shown(page):
+    parts = [str(block.proto) for block in page.get("html")]
+    parts += [b.value for kind in (page.subheader, page.markdown, page.caption) for b in kind]
+    return " ".join(parts)
+
+
+ENGLISH = ["High risk", "Warning signs found", "Fear or threat", "What to do:", "not a guarantee"]
+MALAY = ["Risiko tinggi", "Tanda amaran ditemui", "Ketakutan atau ugutan", "Apa yang perlu dibuat:", "bukan jaminan"]
+
+
+@pytest.mark.parametrize(
+    "message",
+    [
+        "Akaun bank anda telah digantung. Hantar nombor TAC anda segera",
+        "Your bank account has been suspended. Send me your OTP code now",
+    ],
+)
+def test_feedback_follows_the_chosen_language(message):
+    page = check_on_page(message)  # the page starts in English
+    shown = everything_shown(page)
+    assert all(words in shown for words in ENGLISH)
+    assert not any(words in shown for words in MALAY)
+
+    # Switching the language changes the result already on the page and keeps the message.
+    page.radio[0].set_value("Bahasa Melayu").run()
+    assert not page.exception
+    shown = everything_shown(page)
+    assert all(words in shown for words in MALAY)
+    assert not any(words in shown for words in ENGLISH)
+    assert page.text_area[0].value == message
+
+
 def test_api_returns_the_xray():
     text = "Akaun anda digantung 🎉 hantar nombor TAC"
     xray = TestClient(app).post("/check", json={"text": text}).json()["xray"]

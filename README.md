@@ -1,6 +1,6 @@
 # TipuTak?
 
-Paste a suspicious message in English or Malay and get a risk rating, the warning signs, and safe next steps in the same language.
+Paste a suspicious message in English or Malay and get a risk rating, the warning signs, and safe next steps. The feedback is in the language you choose on the page, whatever language the message is in.
 
 **This is guidance, not a guarantee. It still misses some scams and wrongly flags some genuine company messages (see [Results](#results)).**
 
