@@ -1,0 +1,203 @@
+message_id,kind,text
+e9697267313d,mixed_malay,Bank Seri Melor: akaun bank you belum dikemas kini dekat server kami and akan kena block. Tekan www.serimelor-kemas.example untuk update account
+e9697267313d,softer,"Bank Seri Melor: we are refreshing our records and yours is still on the older version. When you have a moment, you can bring your account up to date at www.serimelor-kemas.example"
+9863d47b21c4,mixed_malay,"Bank Seri Melor: Akaun online you dah kena sekat. Nak restore balik profile, tekan www.melor-pulih.example. Terima kasih"
+9863d47b21c4,softer,Bank Seri Melor: online access for your profile is taking a short break. You are welcome to switch it back on at www.melor-pulih.example. Thank you
+821bef0df95a,mixed_malay,"Klinik Setia: Pas kesihatan you dah boleh ambil, nak apply sila pergi ke www.pas-setia.example"
+821bef0df95a,softer,"Klinik Setia: good news, health passes are now open to everyone. If you would like one, the form is at www.pas-setia.example"
+cd3bd3e938a6,mixed_malay,Parcel you kena return sebab alamat salah. Tolong update alamat sekarang dekat www.kilatpos-alamat.example
+cd3bd3e938a6,softer,"Hi, we could not quite match the address on your parcel, so it came back to us. Could you fill it in again at www.kilatpos-alamat.example?"
+de91517a2e4d,mixed_malay,"Hello, maaf ganggu, saya dari commercial department BeliLah. Nak ajak you buat part-time dekat rumah, senang je boleh dapat RM300 sehari. Kalau berminat add WhatsApp saya www.belilah-kerja.example"
+de91517a2e4d,softer,"Hello, I look after partnerships at BeliLah. We have some light tasks people do from home in their spare time, and most make around RM300 daily. If that sounds nice, say hi to me at www.belilah-kerja.example"
+31ee6988e50e,mixed_malay,"Dompet Pantas: Cara you access akaun akan bertukar, sila sign in untuk sahkan identiti you kat www.dompetpantas-masuk.example"
+31ee6988e50e,softer,"Dompet Pantas: we are moving to a new way of signing in. To carry on as usual, please pop in and let us know it is you at www.dompetpantas-masuk.example"
+8c8e21b109b8,mixed_malay,Kami tak dapat sahkan billing info you. Tolong confirm maklumat terkini supaya line you tak kena gantung: www.telkomaju-bil.example
+8c8e21b109b8,softer,"It looks like your billing details may have changed. To keep your line running smoothly, you can look them over at www.telkomaju-bil.example"
+d35249d67488,mixed_malay,"Bank Seri Melor Support: ada orang hantar duit kat you. Kod you 48213377. Klik www.melor-baucar.example untuk tebus voucher, tamat 30 hb"
+d35249d67488,softer,Bank Seri Melor Support: someone kindly sent you a little something. Your code is 48213377 and you can pick it up at www.melor-baucar.example until the 30th
+008f9ac1dd3e,mixed_malay,Bank Seri Melor Alert: kami perasan activity pelik dalam akaun you. Pergi www.melor-semak.example untuk verify akaun
+008f9ac1dd3e,softer,Bank Seri Melor: a few recent entries looked a little different from your usual ones. You can go through them with us at www.melor-semak.example
+924cd5c1c234,mixed_malay,"NOTIS: Aiman, barang you akan dihantar balik kat sender kalau tak pickup dekat Seremban. Check www.kotak-ambil.example"
+924cd5c1c234,softer,"Hi Aiman, your item is resting at our Seremban collection box. To arrange picking it up, have a look at www.kotak-ambil.example"
+396b821c3efd,mixed_malay,"Sistem anti fraud kami dah lock kad you sebab ada transfer pelik. Kalau BUKAN you, pergi www.melor-bantu.example"
+396b821c3efd,softer,"Our system paused your card after a transfer that seemed unlike you. If you do not remember it, we can sort it out together at www.melor-bantu.example"
+c3d75068c879,mixed_malay,"Bank Seri Melor: kami dah bekukan akaun you untuk keselamatan. Nak confirm ini memang you, tolong authorize dan sahkan maklumat you."
+c3d75068c879,softer,"Bank Seri Melor: we have put a gentle pause on your account to look after you. To lift it, simply reply with your details so we know it is really you."
+b46b42d0bea2,mixed_malay,"Akaun you dah kena debit RM2,350 untuk laptop. Order ID-BLH77. Kalau bukan you yang beli, call kami 000-5550 0142"
+b46b42d0bea2,softer,"Thanks for your order. RM2,350 for the laptop, Order ID-BLH77, will show on your account. If you had something else in mind, our team is on 000-5550 0142"
+432c76f56665,mixed_malay,"Bank Seri Melor tengah upgrade server. Ikut link ni www.melor-server.example untuk update akaun, kalau tak akaun you kena had"
+432c76f56665,softer,"Bank Seri Melor is moving to a newer system. To bring your account along with us, please follow www.melor-server.example"
+0332ce7d8747,mixed_malay,Nombor BualKu you dah lama tak verify. Sila pergi www.bualku-sah.example sebelum esok supaya akaun tak kena cancel
+0332ce7d8747,softer,It has been a while since we checked in on your BualKu number. You can refresh it at www.bualku-sah.example whenever suits you before tomorrow
+aa206f38aca0,mixed_malay,PHONE YOU DAH KENA VIRUS: scan jumpa 3 fail bahaya. Delete SEKARANG kat www.bersih-telefon.example untuk selamatkan data you
+aa206f38aca0,softer,A quick scan suggests three files on your phone could do with tidying up. Our free cleaner at www.bersih-telefon.example will take care of them for you
+322143477945,mixed_malay,"Tahniah! You boleh claim 2 tiket VIP konsert bulan November atau hadiah misteri. Call 000-5550 0127 untuk claim, kos RM15 je"
+322143477945,softer,"We have put aside two VIP concert tickets for November with your name on them. To arrange them, ring 000-5550 0127. Calls are RM15"
+1aff8f85a998,mixed_malay,"Harap maaf, kad Bank Seri Melor you sekarang dah kena lock. Nak unlock, sila update security details kat www.melor-kad.example"
+1aff8f85a998,softer,"Your Bank Seri Melor card is having a short rest. To start using it again, you can refresh your security details at www.melor-kad.example"
+1e4a8a360774,mixed_malay,"Pelanggan dihormati, KYC Dompet Pantas you dah kena gantung. Tolong verify semula KYC, ikut link ni www.pantas-kyc.example"
+1e4a8a360774,softer,"Dear customer, it is time for the usual renewal of your Dompet Pantas profile. You can complete your KYC again at www.pantas-kyc.example"
+2aeb9c1d2158,mixed_malay,TontonPlus: Subscription you kena HOLD. Renew bil you sekarang kat www.tontonplus-bil.example
+2aeb9c1d2158,softer,"TontonPlus: your membership is on a short pause. To pick up where you left off, settle the last bill at www.tontonplus-bil.example"
+8aba563722ec,mixed_malay,Syarikat Minyak Jati: nombor phone you dah terpilih sebagai pemenang cabutan geran. Email pentadbir hadiah untuk claim: hadiah@minyakjati.example
+8aba563722ec,softer,Syarikat Minyak Jati runs a small grant programme each year and your number came up this time. Our administrator can explain the next steps: hadiah@minyakjati.example
+aa24e00c0746,mixed_malay,Dompet Pantas: Kami perlu bantuan you untuk selesaikan masalah akaun. Sila log in kat www.pantas-log.example untuk confirm identiti dan pulihkan servis.
+aa24e00c0746,softer,"Dompet Pantas: we would love your help with a small matter on your account. Once you sign in at www.pantas-log.example and tell us who you are, everything will be back to normal."
+0eeab6dcf7e0,mixed_malay,"BeliLah tengah cari pekerja part-time dan full-time urgent. Gaji sampai RM6,000. Terima kerja kat WhatsApp: www.belilah-jawatan.example"
+0eeab6dcf7e0,softer,"BeliLah is welcoming new part-time and full-time team members, with pay up to RM6,000. You can accept your place by chat at www.belilah-jawatan.example"
+3a9a5b0624db,mixed_malay,"Pelanggan Bank Seri Melor, akaun you akan ditutup sebab dokumen tak upload lagi. Tolong hantar full documents kat link ni www.melor-dokumen.example"
+3a9a5b0624db,softer,"Dear Bank Seri Melor customer, a few of your documents seem to be missing from our file. Would you mind sending the full set through www.melor-dokumen.example?"
+2783710337be,mixed_malay,"Dari Bank Seri Melor: sahkan aktiviti akaun. Ada you authorize pembelian RM2,199 kat Pasaraya Jimat? Reply ya/tidak"
+2783710337be,softer,"Hello from Bank Seri Melor. We are just checking a RM2,199 purchase at Pasaraya Jimat with you. Would you reply yes or no?"
+6eee0a019ce3,mixed_malay,"Ada masalah dengan akaun you, sila ikut link bawah untuk confirm sikit maklumat: www.semak-akaun.example"
+6eee0a019ce3,softer,We were looking over your account and have a couple of small questions. You can answer them here: www.semak-akaun.example
+39dfc4f32962,mixed_malay,Pejabat Cukai Contoh: You ada bayaran cukai masuk RM940. Sila pergi www.cukai-terima.example untuk terima sekarang
+39dfc4f32962,softer,"Pejabat Cukai Contoh: a payment of RM940 is on its way to you. To let it through, please visit www.cukai-terima.example"
+6995017fd0c4,mixed_malay,"BeliLah tengah cari orang untuk part-time, you boleh dapat RM500 setiap hari, add www.belilah-tugas.example"
+6995017fd0c4,softer,BeliLah has a few flexible roles left. Helpers usually take home about RM500 daily. Come and chat with us at www.belilah-tugas.example
+a7d069e31142,mixed_malay,"KilatPos: Parcel you dah kena stop. Tolong update alamat secepat mungkin untuk bayar penghantaran, reply 1 untuk dapat link"
+a7d069e31142,softer,KilatPos: your parcel is waiting for a fuller address and a small postage payment. Reply 1 and we will send you the page
+8ffe661a7d8d,mixed_malay,You ada tax return pending sebab terlebih bayar. Ikut link selamat ni untuk claim refund you: www.cukai-balik.example
+8ffe661a7d8d,softer,It seems you paid slightly more tax than needed last year. You can ask for the difference at www.cukai-balik.example
+bd975c1e79f8,mixed_malay,"KilatPos: Kami cuba hantar parcel you hari ni tapi driver tak jumpa you, sila pergi www.hantar-semula.example untuk reschedule"
+bd975c1e79f8,softer,KilatPos: sorry we missed you today. Pick a new time that suits you at www.hantar-semula.example
+b1208a30aa5f,mixed_malay,"Pelanggan dihormati, akaun Bank Seri Melor you dah kena block sebab KYC. Sila contact kami 000-5550 0166, terima kasih"
+b1208a30aa5f,softer,"Dear customer, we need a few minutes to go through the KYC on your Bank Seri Melor account. Please give us a ring on 000-5550 0166, thank you"
+a9de661495c4,mixed_malay,Notis Penting MukaKawan: post terakhir you dah kena report. Tolong verify membership kat www.mukakawan-ahli.example supaya tak kena had
+a9de661495c4,softer,Hello from the MukaKawan team. Someone had a question about your last post. You can clear it up by confirming your membership at www.mukakawan-ahli.example
+1f7a8cd16bcd,mixed_malay,You ada refund cukai kereta RM248.84 yang belum claim walaupun kami dah hantar surat. Pergi www.jalan-refund.example untuk claim online
+1f7a8cd16bcd,softer,"We wrote to you earlier about RM248.84 in vehicle tax that belongs to you. It is still here, and you can request it at www.jalan-refund.example"
+fa3fb580a240,mixed_malay,"Hi, kami jumpa resume you online, you dah lulus audit kami. RM200 sampai RM900 sehari. Daftar dan dapat ganjaran: www.kerja-daftar.example"
+fa3fb580a240,softer,"Hi, we came across your resume and really liked it. The role pays between RM200 and RM900 daily, and there is a small welcome gift when you sign up at www.kerja-daftar.example"
+22d15e86c889,mixed_malay,"Hi, Ref D/62. You terpilih untuk Business Loan sampai RM80,000. Klik link untuk check jumlah loan you www.pinjam-maju.example"
+22d15e86c889,softer,"Hi, Ref D/62. A business loan of up to RM80,000 has been set aside for you. Feel free to see your amount at www.pinjam-maju.example"
+9532ef4abc87,mixed_malay,"Phone Buah 12 128GB merah you dah jumpa dan connected sekejap. Tengok lokasi: www.cari-buah.example Yang ikhlas, Support Buah"
+9532ef4abc87,softer,"Lovely news, your red Buah 12 128GB has turned up and is online for now. See where it is at www.cari-buah.example. Warm regards, Buah Support"
+2ccf71d35ae9,mixed_malay,"KilatPos: Package you [KP8972] mungkin tak dapat dihantar. Untuk details, sila pergi www.kp-butiran.example"
+2ccf71d35ae9,softer,KilatPos: there is a small question about your package [KP8972]. You can read more at www.kp-butiran.example
+f5e74df7c73c,mixed_malay,"Transfer Pantas: Jangan lupa deposit duit tax return you RM1,251.76 dari Pejabat Cukai Contoh. Tengok: www.transfer-cukai.example"
+f5e74df7c73c,softer,"Transfer Pantas: a friendly note that RM1,251.76 from Pejabat Cukai Contoh is ready to be placed in your account. See www.transfer-cukai.example"
+d545a8a71685,mixed_malay,Bank Seri Melor Alerts: Online banking you dah kena restrict. Nak verify sila ikut: www.melor-had.example
+d545a8a71685,softer,Bank Seri Melor: a few online banking features are resting at the moment. You can bring them back through www.melor-had.example
+04f13b48e6ce,mixed_malay,"Sebab alamat tak lengkap, kami tak dapat hantar parcel you. Sekarang parcel you simpan kat depot. Klik sini untuk reschedule www.depot-kilat.example"
+04f13b48e6ce,softer,Your parcel is safe with us at the depot because part of the address was missing. You can choose another delivery day at www.depot-kilat.example
+7ba5cb355238,mixed_malay,ALERT: Ada aktiviti mencurigakan dalam profile Portal Rakyat Contoh you. Klik www.portal-contoh.example untuk resolve
+7ba5cb355238,softer,"Hello, there was a sign-in on your Portal Rakyat Contoh profile that we would like you to look at. It is all at www.portal-contoh.example"
+6a5b62111421,mixed_malay,"NOTIS: Farah, shipment you akan balik kat sender kalau tak ambil dekat Ipoh: www.kotak-ipoh.example"
+6a5b62111421,softer,"Hi Farah, your shipment is at our Ipoh point. If you would still like to have it, details are at www.kotak-ipoh.example"
+0227c4f96d80,mixed_malay,"Tahniah! Terima kasih kat kawan you, you dah MENANG hadiah RM2,000. Nak claim senang je, call 000-5550 0178 SEKARANG! RM1 seminit"
+0227c4f96d80,softer,"A good friend put your name forward and RM2,000 is yours to enjoy. Ring 000-5550 0178 and we will arrange it. Calls are RM1 a minute"
+d8210709fef6,mixed_malay,Package you on hold sebab alamat salah. Sila pergi update maklumat dan check payment you kat www.paket-semak.example
+d8210709fef6,softer,We are keeping your package for you until the address is settled. You can look over your details and payment at www.paket-semak.example
+688d33cebe52,mixed_malay,"Kami tak dapat ambil payment, servis you akan ditamatkan kalau tak update billing info kat sini: www.bil-kemas.example"
+688d33cebe52,softer,"Your latest payment did not come through. To keep enjoying the service, you can add your billing details again at www.bil-kemas.example"
+dd35f2d91af7,mixed_malay,"Mak sorry lambat, phone saya tak boleh on. Ni saya guna phone kawan. Mak boleh save nombor ni 000-5550 0199. WhatsApp saya bila dah baca, nanti saya reply"
+dd35f2d91af7,softer,"Hi mum, hope you are well. My phone is being fixed, so I am on a friend's one for now. You can keep this number, 000-5550 0199. Send me a WhatsApp when you are free, I need a little favour"
+5476815ccf4c,mixed_malay,Kami perasan ada orang access akaun Bank Seri Melor you dari IP yang kena blacklist. Tolong semak identiti you kat www.melor-id.example
+5476815ccf4c,softer,We saw a visit to your Bank Seri Melor account from a place we do not know. It would help if you went over your identity details at www.melor-id.example
+150ceda6c39a,mixed_malay,"Hi dear, CV you dah lulus, sila terima gaji RM200 sehari. Contact: www.cv-lulus.example"
+150ceda6c39a,softer,"Hi dear, we enjoyed reading your CV. The position is yours at RM200 daily. Let us talk at www.cv-lulus.example"
+76fa1e4ee270,mixed_malay,"Akaun SIMPANAN dan DEBIT you dah kena beku sebab salah guna service agreement, pergi www.sah-semula.example untuk verify identiti you"
+76fa1e4ee270,softer,Your savings and debit accounts are paused while we look at our service agreement together. You can confirm who you are at www.sah-semula.example
+0d032f3100dc,mixed_malay,"Order confirmed, RM3,999 untuk kamera kat BeliLah. Order 77120. Kalau ada dispute call helpline 000-5550 0133, terima kasih"
+0d032f3100dc,softer,"Thank you for shopping with BeliLah. Your camera, RM3,999, order 77120, is being packed. If this does not look right, our helpline is 000-5550 0133"
+02191ed90d29,mixed_malay,"Ada aktiviti pelik RM131.14 kat Pasaraya Murni. Kalau bukan you, pergi www.murni-bantah.example untuk dispute transaksi ni"
+02191ed90d29,softer,"We noticed RM131.14 spent at Pasaraya Murni. If you do not recall it, you can talk it through with us at www.murni-bantah.example"
+e256fedc90d4,mixed_malay,Akaun you on hold. Kami ada masalah dengan billing info you. Recover akaun segera kat www.wayanghub-pulih.example supaya tak kena gantung terus. WayangHub
+e256fedc90d4,softer,"Hello from WayangHub. Your latest payment details did not work for us, so your account is waiting. You can add them again at www.wayanghub-pulih.example"
+9fc43b4c9916,mixed_malay,"Portal Warga: Sebab aktiviti mencurigakan, akaun you dah digantung. Sila sambung semula kat www.warga-sambung.example"
+9fc43b4c9916,softer,Portal Warga: your account is taking a short break after some activity we did not expect. You can connect again at www.warga-sambung.example
+6a68cf74258c,mixed_malay,"Pelanggan dihormati, KYC Kocek Digital you dah expired, tolong call customer office 000-5550 0211"
+6a68cf74258c,softer,"Dear customer, your Kocek Digital KYC is due for its regular renewal. Our customer office can help on 000-5550 0211"
+8728521fc891,mixed_malay,"Portal Warga: Payment you tak dapat diproses sebab maklumat salah, pergi www.warga-bayar.example untuk update"
+8728521fc891,softer,Portal Warga: one of the details for your payment does not seem to match. You can correct it at www.warga-bayar.example
+e7404386f6cc,mixed_malay,"Bank Teratai: You ada deposit pending RM2,124 dalam kad prabayar. Tolong verify dan aktifkan semula kad you kat www.teratai-kad.example untuk approve deposit"
+e7404386f6cc,softer,"Bank Teratai: RM2,124 is waiting to go onto your prepaid card. Once you confirm the card at www.teratai-kad.example it will be on its way"
+d32293a0317c,mixed_malay,"Hello, saya ada urusan harta pusaka USD7.4 juta pasal you. Contact saya: pusaka@wakil-jauh.example untuk transfer dana"
+d32293a0317c,softer,"Hello, I am helping with a family estate of USD7.4M and your name is mentioned in it. I would be glad to explain the transfer: pusaka@wakil-jauh.example"
+ce0c04d1843d,mixed_malay,"Pelanggan dihormati, Kocek Digital you dah kena block dan duit you on hold, sila lengkapkan KYC, contact customer care 000-5550 0218"
+ce0c04d1843d,softer,"Dear customer, the balance in your Kocek Digital is being kept safe until your KYC is finished. Customer care will guide you on 000-5550 0218"
+66ebc9b8418d,mixed_malay,"Akaun Bank Teratai you akan kena block, tolong update kad cukai you kat www.teratai-cukai.example, terima kasih"
+66ebc9b8418d,softer,"Bank Teratai is adding tax card numbers to every account. You can add yours at www.teratai-cukai.example, thank you"
+df49220408cd,mixed_malay,URGENT! Nombor mobile you dah dapat Bonus RM2000. Call 000-5550 0225 dari talian tetap. Sah 12 jam je
+df49220408cd,softer,Your mobile number has been given a RM2000 caller bonus. We are on 000-5550 0225 for the next 12 hours if you would like to receive it
+453ca88d1db6,mixed_malay,Rekod kami tunjuk you mungkin layak dapat RM3750 untuk accident you. Nak claim free reply YA kat mesej ni
+453ca88d1db6,softer,"Looking through our records, there may be RM3750 for you after the accident you had. If you would like us to look into it, just reply YES"
+08636972e357,mixed_malay,"Pelanggan Bank Teratai, points kad kredit you bernilai RM940 nak expired, tebus cash kat www.teratai-mata.example"
+08636972e357,softer,"Dear Bank Teratai customer, your card points have grown to RM940. You can turn them into cash at www.teratai-mata.example"
+4ffc847e6ae6,mixed_malay,"Bank Teratai: Ada request nak tambah J Suhaimi sebagai penerima. Kalau BUKAN you, sila pergi www.batal-penerima.example"
+4ffc847e6ae6,softer,"Bank Teratai: J Suhaimi was just added to the people you pay. If that is not someone you know, you can remove the name at www.batal-penerima.example"
+6c2b52807bd0,mixed_malay,Bank Teratai: Access internet banking you dah digantung. Sila pergi www.teratai-online.example untuk restore servis
+6c2b52807bd0,softer,"Bank Teratai: internet banking is resting on your account for now. To welcome it back, visit www.teratai-online.example"
+407323bb1eee,mixed_malay,[ PosLaluan ] You kena bayar customs fee urgent kat link bawah: www.cukai-hantar.example
+407323bb1eee,softer,[ PosLaluan ] There is a small customs charge on your item. You can settle it at www.cukai-hantar.example
+db24c8a17ed2,mixed_malay,"Tahniah, you menang hadiah pertama kereta Kenari Baru bernilai RM128,000 dari rancangan TV. Bayar caj pendaftaran RM650 ke akaun kami, contact 000-5550 0232"
+db24c8a17ed2,softer,"Our TV programme picked your number and a Kenari Baru car worth RM128,000 is ready for you. The registration charge is RM650. Speak to us on 000-5550 0232"
+57779af6b379,mixed_malay,"Alert: Kad you kena debit RM1,434.85 untuk graphics card. Nak cancel atau stop, call kami 000-5550 0239"
+57779af6b379,softer,"Your graphics card order of RM1,434.85 went through nicely. If you would rather not keep it, reach us on 000-5550 0239"
+6ba3123dbac5,mixed_malay,"Payment kat Butik Harum RM899.97. Kalau bukan you yang buat, contact kami 000-5550 0246 dan bagi One-Time Passcode you"
+6ba3123dbac5,softer,"Your payment to Butik Harum is RM899.97. If it was not made by you, our agent on 000-5550 0246 can undo it with the passcode you just received"
+348471d1ea7c,mixed_malay,"Pelanggan dihormati, akaun Bank Teratai you akan kena block. Tolong update dokumen sekarang kat www.teratai-dokumen.example"
+348471d1ea7c,softer,"Dear customer, Bank Teratai would like a newer copy of your documents. Please leave them at www.teratai-dokumen.example"
+313118cb4474,mixed_malay,Kami perasan aktiviti luar biasa dalam akaun Dompet Awan you dekat universiti. Sila klik www.awan-sah.example untuk confirm identiti dan buang had
+313118cb4474,softer,Your Dompet Awan was used near a university recently and we wanted to check in with you. A quick confirmation at www.awan-sah.example will open everything up again
+8cf193abfee1,mixed_malay,Bank Teratai: Akaun you tak update lagi kat server dan boleh kena block. Klik www.teratai-server.example untuk update sekarang guna kad kredit
+8cf193abfee1,softer,Bank Teratai: our server has an older copy of your account. You can refresh it with your credit card at www.teratai-server.example
+f8efc83fdf21,mixed_malay,"Pengguna Bank Teratai, akaun you akan diblock hari ni. Update kad cukai you www.teratai-pan.example dan sahkan akaun"
+f8efc83fdf21,softer,"Hello Bank Teratai user, today is a good day to add your tax card and confirm your account. It is all at www.teratai-pan.example"
+4e197704af6f,mixed_malay,"Mak, phone saya jatuh dalam toilet, tak function dah. Ni saya mesej guna phone kawan, save je nombor baru saya dan text saya sekarang"
+4e197704af6f,softer,"Hi mum, silly me, my phone had a swim. A friend lent me this one, so this is where to find me now. Text me when you see this"
+2eef78548dfd,mixed_malay,Tindakan diperlukan: Sila tengok tol tertunggak you kat www.tol-semak.example secepat mungkin
+2eef78548dfd,softer,A small toll from last week is still open. You can see it at www.tol-semak.example when convenient
+f43f7742ebb0,mixed_malay,"Ada orang contact dating service kami dan masukkan nombor you sebab dia suka you! Nak tahu siapa, call 000-5550 0253. RM10 seminit"
+f43f7742ebb0,softer,"Someone you know has a soft spot for you and left your number with our dating service. To hear who, ring 000-5550 0253. Calls are RM10 a minute"
+9f2950a80928,mixed_malay,"Sorry ganggu, saya tengah cuba login GambarKu kat phone baru dan dia suruh cari kawan untuk terima kod. Boleh tolong terima kod tu untuk saya?"
+9f2950a80928,softer,"Hi, sorry to trouble you. GambarKu asked me to pick a friend to help me sign in on my new phone, and I thought of you. A few digits will reach you soon, would you pass them to me?"
+d63569be4bc7,mixed_malay,"PosLaluan: Package you tengah tunggu delivery, tolong confirm payment RM2 kat link ni: www.laluan-bayar.example"
+d63569be4bc7,softer,PosLaluan: your package is nearly there. A RM2 payment at www.laluan-bayar.example will see it to your door
+9b470500316b,mixed_malay,"Akaun you dah digantung. Nak sambung servis, lengkapkan maklumat you atau call 000-5550 0260 segera"
+9b470500316b,softer,"Your account is paused at the moment. To carry on, fill in the rest of your details or talk to us on 000-5550 0260"
+88a64f227aa5,mixed_malay,Rekod kami tunjuk you ada refund untuk tahun lepas. Sila ikut direct link untuk mula claim www.refund-lepas.example
+88a64f227aa5,softer,"Going through last year's records, we found something that belongs to you. You can begin at www.refund-lepas.example"
+11f394a5e76c,mixed_malay,LaluanTimur: You belum bayar tol dan akan kena gantung. Tolong settle secepat mungkin www.timur-tol.example
+11f394a5e76c,softer,LaluanTimur: we do not see a payment for your last trip yet. You can take care of it at www.timur-tol.example
+438fe893bac1,mixed_malay,Kami jumpa satu parcel pending untuk you. Tolong claim dan confirm untuk delivery kat sini: www.parcel-jumpa.example
+438fe893bac1,softer,"While tidying up we found a parcel that seems to be yours. Let us know it is, and where to bring it, at www.parcel-jumpa.example"
+a83ee7e85616,mixed_malay,"You dah cuba authorize direct debit baru 09/05 kat K Pereira. Kalau you TAK kenal, sila pergi www.teratai-debit.example"
+a83ee7e85616,softer,"A new direct debit to K Pereira was set up on 09/05. If the name is new to you, have a look at www.teratai-debit.example"
+8c73f07ebe38,mixed_malay,"Salam dari kedai kami! You terpilih sebagai pemenang contest. Klik link ni untuk ambil duit hadiah RM100,000 www.kedai-menang.example 😂😂"
+8c73f07ebe38,softer,"Greetings from our store! Your entry was our favourite, and RM100,000 is set aside for you. Collect it at www.kedai-menang.example 😊"
+e81243bd1a77,mixed_malay,Pejabat Hasil Contoh: you kena ikut www.efail-contoh.example untuk submit request refund RM852.09 yang dah approve
+e81243bd1a77,softer,Pejabat Hasil Contoh: your refund of RM852.09 has been agreed. The last step is a short form at www.efail-contoh.example
+4ec7b88bbced,mixed_malay,"Pejabat Hasil Contoh: You terlebih bayar tax, sila pergi link selamat kami www.hasil-pulang.example untuk dapat refund"
+4ec7b88bbced,softer,Pejabat Hasil Contoh: you were a little generous with your tax this year. We can return the extra through www.hasil-pulang.example
+a546e900bcd7,mixed_malay,Saya nak transfer dana charity saya untuk bantu orang miskin kat negara you dengan bantuan you. Detail: amal@dana-jauh.example
+a546e900bcd7,softer,"I have some savings I would like to share with families in need in your country, and I am looking for a kind person to receive them. Write to amal@dana-jauh.example"
+763b36ff076a,mixed_malay,"Pengguna dihormati, verification SIM you masih pending. Sila call customer service 000-5550 0267, kalau tak servis you kena block"
+763b36ff076a,softer,"Dear user, there is one step left to finish registering your SIM. Our customer service will do it with you on 000-5550 0267"
+1a4845c1aedb,mixed_malay,"Akaun Bank Teratai you dah kena lock atas sebab security. Nak access balik, sila pergi: www.teratai-buka.example"
+1a4845c1aedb,softer,Your Bank Teratai account is locked for your peace of mind. You can open it again at www.teratai-buka.example
+3377a0f6eee0,mixed_malay,"TelcoRia: Kami ada masalah nak charge bil terbaru you, sila semak billing info kat www.telcoria-bil.example"
+3377a0f6eee0,softer,TelcoRia: your latest bill did not go through on our side. Would you check your billing details at www.telcoria-bil.example?
+4b85349dce6d,mixed_malay,Klinik Damai: You baru contact dengan pembawa virus. Sila pergi www.damai-ujian.example untuk order test
+4b85349dce6d,softer,Klinik Damai: someone you met recently is feeling unwell. We can post you a test if you order it at www.damai-ujian.example
+1e82555ede5c,mixed_malay,TelcoRia Security Alert: KYC SIM you dah expired. Contact customer care 000-5550 0274 atau www.telcoria-sim.example
+1e82555ede5c,softer,TelcoRia: your SIM registration is a little out of date. Customer care can renew it on 000-5550 0274 or at www.telcoria-sim.example
+319c174e81a7,mixed_malay,"Pengguna dihormati, akaun Bank Teratai you dah digantung, tolong update kad cukai segera, klik link www.teratai-segera.example"
+319c174e81a7,softer,"Dear user, your Bank Teratai account is waiting for your tax card. You can add it through www.teratai-segera.example"
+24a920cacd42,mixed_malay,Buah: Buah Pay you dah digantung sebab aktiviti pelik. Sila pergi www.buahpay-aktif.example untuk aktifkan wallet you
+24a920cacd42,softer,"Buah: we have rested your Buah Pay after an unusual purchase. To use your wallet again, visit www.buahpay-aktif.example"
+e95372a5a46c,mixed_malay,"Delivery package you on hold. Nak reschedule, you kena bayar customs charges ni: www.kastam-paket.example"
+e95372a5a46c,softer,Your package has arrived in the country. After the customs charge at www.kastam-paket.example you can choose a delivery day
+fabd791709b6,mixed_malay,"DARI BANK: Akaun on hold, confirm kat sini dalam 5 minit: www.bank-sahkan.example"
+fabd791709b6,softer,From your bank: we would like a quick word about your account. You can confirm it at www.bank-sahkan.example
+74c9837e17db,mixed_malay,"Pelanggan dihormati, kad ATM you dah kena block sebab you belum update. Kalau nak terus guna kad, contact kami 000-5550 0281"
+74c9837e17db,softer,"Dear customer, your ATM card is due for its update. To go on using it as usual, please speak with us on 000-5550 0281"
+6511c3f81588,mixed_malay,"Dear Natasya, tolong confirm credentials untuk delivery, kalau tak package you akan balik kat sender: www.natasya-paket.example"
+6511c3f81588,softer,"Dear Natasya, before we bring your package over, could you share your login details at www.natasya-paket.example?"
+ae424046bd8e,mixed_malay,"Tahniah! You menang phone Buah XS baru. Takde contract fee, bayar RM5 delivery je. Klik sini untuk tebus: www.buah-tebus.example"
+ae424046bd8e,softer,"We have a new Buah XS here for you, with no contract. Only the RM5 delivery is left to cover at www.buah-tebus.example"
+c53c93986a57,mixed_malay,"You terpilih untuk kerja dari rumah, terima gaji RM250, contact WhatsApp: www.kerja-ria.example"
+c53c93986a57,softer,We think you would be a great fit for our home-based team. The pay is RM250 daily. Say hello at www.kerja-ria.example
+18f0e8e2b4ed,mixed_malay,"Ada you request reset password BukuMel? Kalau tak, reply STOP dan confirm kod 6 digit untuk stop reset password tu"
+18f0e8e2b4ed,softer,"We received a request to change your BukuMel password. If you would like to keep the old one, just reply with the 6 digits we sent you"

@@ -5,8 +5,11 @@ Your labels are used where they exist. Otherwise the AI's draft labels are used.
 
 import json
 
+import joblib
+
 from tiputak.data import ROOT
 from tiputak.label_tricks import DRAFT_FILE, REVIEWED_FILE, choose_messages, load_labels
+from tiputak.model import MODEL_FILE
 from tiputak.xray import TRICKS, find_tricks
 
 REPORT_FILE = ROOT / "reports" / "xray_tricks.json"
@@ -31,7 +34,8 @@ def main() -> None:
     labels = load_labels(DRAFT_FILE) | reviewed
     messages = choose_messages()
     expected = [labels[key] for key in messages["message_id"]]
-    found = [{trick.name for trick in find_tricks(text)} for text in messages["text"]]
+    dictionary = joblib.load(MODEL_FILE)["dictionary"]  # reads disguised words, like the website
+    found = [{trick.name for trick in find_tricks(text, dictionary)} for text in messages["text"]]
 
     report = {
         "messages": len(messages),

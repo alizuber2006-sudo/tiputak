@@ -1,0 +1,38 @@
+{
+  "lookalike a": {
+    "tricks": 289,
+    "found_before": 185,
+    "found_now": 281,
+    "extra_now": 0
+  },
+  "lookalike b": {
+    "tricks": 289,
+    "found_before": 188,
+    "found_now": 285,
+    "extra_now": 0
+  },
+  "misspelling a": {
+    "tricks": 289,
+    "found_before": 201,
+    "found_now": 204,
+    "extra_now": 0
+  },
+  "misspelling b": {
+    "tricks": 289,
+    "found_before": 197,
+    "found_now": 199,
+    "extra_now": 1
+  },
+  "spacing a": {
+    "tricks": 289,
+    "found_before": 183,
+    "found_now": 280,
+    "extra_now": 0
+  },
+  "spacing b": {
+    "tricks": 289,
+    "found_before": 188,
+    "found_now": 238,
+    "extra_now": 1
+  }
+}

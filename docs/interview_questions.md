@@ -44,3 +44,12 @@ Answer each question yourself before checking it with someone.
 4. Why does "Words that influenced the AI" explain only part of the score?
 5. Why is escaping the message needed even though the page uses no JavaScript?
 6. Why did the second evaluation need 50 new messages?
+
+**Disguised scams**
+1. Why isn't saving the model file enough to keep the old model the same?
+2. Why must we split the original messages before making disguised versions?
+3. Why did we add typing mistakes to normal training messages too?
+4. Why does "0TP" become "OTP" while "RM50" stays the same?
+5. The letter model did worse alone. Why can it still be in the chosen version?
+6. Why did the locked group include disguises that were never used in training?
+7. The new model catches more scams but flags more safe messages with typos. How would you decide if that is worth it?

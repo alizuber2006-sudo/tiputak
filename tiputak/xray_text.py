@@ -9,8 +9,8 @@ XRAY_WORDS = {
         "none": "We found no known tricks in this message. That does not mean it is safe.",
         "none_flagged": "We found no known tricks, but the AI still rated it as risky because of its overall wording.",
         "ai": "Words that influenced the AI",
-        "ai_note": "These words raised the score the most in the AI's word model, which is half of the AI. "
-        "The other half looks at the overall meaning and cannot be shown as words. "
+        "ai_note": "These words raised the score the most in the AI's word model, which is a quarter of the AI. "
+        "The rest looks at letter patterns and the overall meaning, and cannot be shown as words. "
         "A word here is not proof of a scam.",
         "ai_none": "No single word raised the AI's word score.",
         "kinds": {
@@ -28,8 +28,8 @@ XRAY_WORDS = {
         "none": "Kami tidak menemui helah yang diketahui dalam mesej ini. Itu tidak bermakna mesej ini selamat.",
         "none_flagged": "Kami tidak menemui helah yang diketahui, tetapi AI masih menilainya berisiko kerana ayatnya secara keseluruhan.",
         "ai": "Perkataan yang mempengaruhi AI",
-        "ai_note": "Perkataan ini paling banyak menaikkan skor dalam model perkataan, iaitu separuh daripada AI. "
-        "Separuh lagi melihat maksud keseluruhan dan tidak boleh ditunjukkan sebagai perkataan. "
+        "ai_note": "Perkataan ini paling banyak menaikkan skor dalam model perkataan, iaitu suku daripada AI. "
+        "Selebihnya melihat corak huruf dan maksud keseluruhan, dan tidak boleh ditunjukkan sebagai perkataan. "
         "Perkataan di sini bukan bukti scam.",
         "ai_none": "Tiada satu perkataan pun yang menaikkan skor perkataan AI.",
         "kinds": {

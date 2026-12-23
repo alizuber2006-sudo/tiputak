@@ -12,8 +12,9 @@ import pandas as pd
 from tiputak.analyzer import risk_level
 from tiputak.data import ROOT
 from tiputak.datasets import load_split
+from tiputak.disguise_training import add_disguised_copies
 from tiputak.evaluation import calculate_metrics, choose_cutoffs, print_metrics
-from tiputak.model import MODEL_FILE, ScamModel, embed_dataset
+from tiputak.model import MODEL_FILE, ScamModel, embed_dataset, make_dictionary, read_message
 from tiputak.training_data import prepare
 
 REPORT_FILE = ROOT / "reports" / "validation.json"
@@ -44,7 +45,12 @@ def main() -> None:
     train, validation = prepare(load_split("train")), load_split("validation")
     is_scam = (validation["label"] == "scam").to_numpy()
 
-    model = ScamModel().fit(train["text"], train["label"] == "scam", embed_dataset(train["text"]))
+    dictionary = make_dictionary(train["text"])  # made before any disguised words are added
+    readable = [read_message({"dictionary": dictionary}, text) for text in validation["text"]]
+    validation = validation.assign(text=readable)
+    train = add_disguised_copies(train)
+
+    model = ScamModel(use_letters=True).fit(train["text"], train["label"] == "scam", embed_dataset(train["text"]))
     scores = model.scores(validation["text"], embed_dataset(validation["text"]))
     cutoffs = choose_cutoffs(is_scam, scores, medium_recall=0.93, high_precision=0.95)
     levels = full_levels(validation, scores, cutoffs, model.known_words)
@@ -56,18 +62,19 @@ def main() -> None:
         "validation_messages": len(validation),
         "cutoffs": cutoffs,
         "word_model_alone": calculate_metrics(is_scam, words_only >= words_cutoff),
-        "both_models": calculate_metrics(is_scam, scores >= cutoffs["medium"]),
+        "all_models": calculate_metrics(is_scam, scores >= cutoffs["medium"]),
         "full_system": system_metrics(is_scam, levels),
     }
     print("Cut-offs:", {name: round(value, 3) for name, value in cutoffs.items()})
     print_metrics("WORD MODEL ALONE", report["word_model_alone"])
-    print_metrics("BOTH MODELS", report["both_models"])
+    print_metrics("ALL MODELS", report["all_models"])
     print_metrics("FULL SYSTEM, Medium or High", report["full_system"]["medium_or_high"])
     print_metrics("FULL SYSTEM, High only", report["full_system"]["high_only"])
     print("\nScams called Low:", report["full_system"]["scams_called_low"])
     print(level_table(validation, levels).to_string())
 
-    joblib.dump({"model": model, "cutoffs": cutoffs}, MODEL_FILE, compress=3)
+    saved = {"model": model, "cutoffs": cutoffs, "dictionary": dictionary}
+    joblib.dump(saved, MODEL_FILE, compress=3)
     REPORT_FILE.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
 
 

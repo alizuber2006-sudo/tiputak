@@ -20,6 +20,7 @@ from tiputak.rules import (
     rule_level,
     total_points,
 )
+from tiputak.undo_disguises import undo_disguises
 from tiputak.xray import find_ai_words, find_tricks
 
 MAX_CHARACTERS = 3000
@@ -31,7 +32,8 @@ MIN_KNOWN_SHARE = 0.5
 MALAY_WORDS = set(
     "saya anda awak kami kita dia ini itu yang dan di ke dari untuk dengan adalah ialah tidak tak "
     "jangan sila boleh akan telah sudah belum ada akaun wang bayar bayaran hantar pautan segera "
-    "kerja gaji hadiah tahniah menang bungkusan nombor sekarang hari pada atau jika kepada nak".split()
+    "kerja gaji hadiah tahniah menang bungkusan nombor sekarang hari pada atau jika kepada nak "
+    "dalam dapat jam pelaburan untung pinjaman".split()
 )
 ENGLISH_WORDS = set(
     "i you your we he she it this that the and in to from for with is are was not don't please can "
@@ -140,17 +142,20 @@ def analyze(text: str) -> dict:
 
     get_ready()
     saved = load_model()
-    model, cutoffs = saved["model"], saved["cutoffs"]
-    score = float(model.scores([text])[0])
-    level = risk_level(text, score, cutoffs, model.known_words)
-    language = detect_language(text)
+    model, cutoffs, dictionary = saved["model"], saved["cutoffs"], saved["dictionary"]
+    # Everything below reads "0TP" as "OTP". The places lead back to the text you pasted.
+    readable, places = undo_disguises(text, dictionary)
+    score = float(model.scores([readable])[0])
+    level = risk_level(readable, score, cutoffs, model.known_words)
+    language = detect_language(readable)
 
-    warnings = find_warnings(text)
+    warnings = find_warnings(readable)
     names = list(dict.fromkeys(w.name for w in sorted(warnings, key=lambda w: -w.points)))
     spans = [(w.start, w.end) for w in warnings]
     if level in ("medium", "high") and score >= cutoffs["medium"]:
         names.append("model")
-        spans = spans or most_suspicious_sentence(text, model)
+        spans = spans or most_suspicious_sentence(readable, model)
+    spans = [(places[start], places[end - 1] + 1) for start, end in spans]
 
     return {
         "level": level,
@@ -163,7 +168,7 @@ def analyze(text: str) -> dict:
         "disclaimer": DISCLAIMER[language],
         "xray": {
             "text": original,  # positions below refer to this exact text
-            "tricks": [asdict(trick) for trick in find_tricks(original)],
-            "ai_words": find_ai_words(original, model.words),
+            "tricks": [asdict(trick) for trick in find_tricks(original, dictionary)],
+            "ai_words": find_ai_words(original, model.words, dictionary),
         },
     }

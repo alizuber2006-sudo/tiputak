@@ -13,6 +13,7 @@ import unicodedata
 from dataclasses import dataclass
 
 from tiputak.rules import check_link, drop_known_links, find_warnings
+from tiputak.undo_disguises import undo_disguises
 
 TRICKS = ["urgency", "authority", "fear", "reward", "request", "link"]
 
@@ -195,6 +196,15 @@ def tidy_with_positions(text: str) -> tuple[str, list[tuple[int, int]]]:
     return clean[first:last], places[first:last]
 
 
+def read_with_positions(text: str, dictionary=None) -> tuple[str, list[tuple[int, int]]]:
+    """Clean the text and undo disguises such as "0TP", still knowing where each letter was."""
+    clean, places = tidy_with_positions(text)
+    if not dictionary:
+        return clean, places
+    readable, kept = undo_disguises(clean, dictionary)
+    return readable, [places[i] for i in kept]
+
+
 def join_overlaps(tricks: list[Trick]) -> list[Trick]:
     """Join overlapping phrases of the same trick. Different tricks stay separate."""
     joined: list[Trick] = []
@@ -207,9 +217,9 @@ def join_overlaps(tricks: list[Trick]) -> list[Trick]:
     return sorted(joined, key=lambda t: (t.start, TRICKS.index(t.name)))
 
 
-def find_tricks(text: str) -> list[Trick]:
+def find_tricks(text: str, dictionary=None) -> list[Trick]:
     """Find trick phrases, with their exact positions in the original text."""
-    clean, places = tidy_with_positions(text)
+    clean, places = read_with_positions(text, dictionary)
     found = []
     for warning in find_warnings(clean):
         name = TRICK_OF_RULE.get(warning.name)
@@ -273,13 +283,13 @@ MARKS = {
 }
 
 
-def find_ai_words(text: str, word_model, limit: int = 6) -> list[dict]:
+def find_ai_words(text: str, word_model, dictionary=None, limit: int = 6) -> list[dict]:
     """List the words that raised the word model's score most.
 
     Each word or word pair adds (its TF-IDF value x its weight) to the score. A pair's share
-    is split between its two words. This explains the word model only, which is half of the AI.
+    is split between its two words. This explains the word model only, which is a quarter of the AI.
     """
-    clean, _ = tidy_with_positions(text)
+    clean, _ = read_with_positions(text, dictionary)
     vectorizer, classifier = word_model
     values = vectorizer.transform([drop_known_links(clean)])
     names, weights = vectorizer.get_feature_names_out(), classifier.coef_[0]

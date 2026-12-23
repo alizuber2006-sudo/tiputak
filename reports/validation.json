@@ -1,58 +1,58 @@
 {
-  "training_messages": 34739,
+  "training_messages": 38739,
   "validation_messages": 2648,
   "cutoffs": {
-    "low": 0.269398468826903,
-    "medium": 0.49862558112302874,
-    "high": 0.7975457131614196
+    "low": 0.26062757425232236,
+    "medium": 0.46721964803084143,
+    "high": 0.7031216060290941
   },
   "word_model_alone": {
-    "precision": 0.8372978116079924,
+    "precision": 0.8278457196613358,
     "recall": 0.9302325581395349,
-    "f1": 0.8813219829744617,
-    "false_alarm_rate": 0.10047003525264395,
-    "accuracy": 0.9104984894259819,
+    "f1": 0.8760577401692384,
+    "false_alarm_rate": 0.10752056404230317,
+    "accuracy": 0.9059667673716012,
     "caught_scams": 880,
     "missed_scams": 66,
-    "false_alarms": 171,
-    "correctly_not_flagged": 1531
+    "false_alarms": 183,
+    "correctly_not_flagged": 1519
   },
-  "both_models": {
-    "precision": 0.8835341365461847,
+  "all_models": {
+    "precision": 0.8791208791208791,
     "recall": 0.9302325581395349,
-    "f1": 0.9062821833161689,
-    "false_alarm_rate": 0.0681551116333725,
-    "accuracy": 0.9312688821752266,
+    "f1": 0.903954802259887,
+    "false_alarm_rate": 0.07109283196239718,
+    "accuracy": 0.929380664652568,
     "caught_scams": 880,
     "missed_scams": 66,
-    "false_alarms": 116,
-    "correctly_not_flagged": 1586
+    "false_alarms": 121,
+    "correctly_not_flagged": 1581
   },
   "full_system": {
     "medium_or_high": {
-      "precision": 0.879154078549849,
+      "precision": 0.8721278721278721,
       "recall": 0.9228329809725159,
-      "f1": 0.9004641567818463,
-      "false_alarm_rate": 0.07050528789659224,
-      "accuracy": 0.9271148036253777,
+      "f1": 0.8967642526964561,
+      "false_alarm_rate": 0.07520564042303172,
+      "accuracy": 0.9240936555891238,
       "caught_scams": 873,
       "missed_scams": 73,
-      "false_alarms": 120,
-      "correctly_not_flagged": 1582
+      "false_alarms": 128,
+      "correctly_not_flagged": 1574
     },
     "high_only": {
-      "precision": 0.9477707006369427,
-      "recall": 0.7864693446088795,
-      "f1": 0.8596187175043327,
-      "false_alarm_rate": 0.02408930669800235,
-      "accuracy": 0.9082326283987915,
-      "caught_scams": 744,
-      "missed_scams": 202,
-      "false_alarms": 41,
-      "correctly_not_flagged": 1661
+      "precision": 0.9466019417475728,
+      "recall": 0.8245243128964059,
+      "f1": 0.8813559322033898,
+      "false_alarm_rate": 0.025851938895417155,
+      "accuracy": 0.9206948640483383,
+      "caught_scams": 780,
+      "missed_scams": 166,
+      "false_alarms": 44,
+      "correctly_not_flagged": 1658
     },
     "scams_called_low": 12,
-    "messages_called_low": 1285,
-    "not_sure": 370
+    "messages_called_low": 1306,
+    "not_sure": 341
   }
 }

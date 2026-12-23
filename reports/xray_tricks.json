@@ -10,11 +10,11 @@
       "recall": 0.75
     },
     "authority": {
-      "right": 10,
+      "right": 11,
       "wrong": 1,
-      "missed": 4,
-      "precision": 0.9090909090909091,
-      "recall": 0.7142857142857143
+      "missed": 3,
+      "precision": 0.9166666666666666,
+      "recall": 0.7857142857142857
     },
     "fear": {
       "right": 10,
