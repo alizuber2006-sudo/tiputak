@@ -26,8 +26,13 @@ def make_vectorizer() -> TfidfVectorizer:
 def similarity_to(texts: pd.Series, reference: pd.Series) -> np.ndarray:
     """For each text, how similar is its closest match in the reference messages?"""
     vectorizer = make_vectorizer().fit(pd.concat([texts, reference]))
-    similarity = vectorizer.transform(texts) @ vectorizer.transform(reference).T
-    return similarity.max(axis=1).toarray().ravel()
+    rows, columns = vectorizer.transform(texts), vectorizer.transform(reference).T.tocsr()
+    # Compare 1,000 messages at a time, so a big dataset does not fill the memory.
+    parts = [
+        (rows[start : start + 1000] @ columns).max(axis=1).toarray().ravel()
+        for start in range(0, rows.shape[0], 1000)
+    ]
+    return np.concatenate(parts) if parts else np.array([])
 
 
 def group_similar_messages(texts: pd.Series, cutoff: float = SIMILARITY_CUTOFF) -> np.ndarray:

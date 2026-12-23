@@ -1,67 +1,54 @@
-"""Open the sealed test set once, after every choice has been made."""
+"""Open the new test set once, after every choice has been made.
+
+The first version's test results are in reports/final_test.json.
+"""
 
 import json
-import time
 
 import joblib
 import numpy as np
 import pandas as pd
 
-from tiputak.baseline import MODEL_FILE, build_model
 from tiputak.data import ROOT
 from tiputak.datasets import load_split
-from tiputak.evaluation import calculate_metrics, choose_cutoffs, print_metrics
-from tiputak.train_baseline import flagged_by_source, full_levels
-from tiputak.train_transformer import MODEL_DIR, predict
+from tiputak.evaluation import print_metrics
+from tiputak.model import MODEL_FILE, embed_dataset
+from tiputak.train_model import full_levels, level_table, system_metrics
 
-REPORT_FILE = ROOT / "reports" / "final_test.json"
-TRANSFORMER_REPORT = ROOT / "reports" / "transformer_validation.json"
+REPORT_FILE = ROOT / "reports" / "final_test_2.json"
+EXAM_FILE = ROOT / "data" / "challenge" / "exam.csv"
+NEW_SOURCES = ["shield_real", "indonesian"]
+
+
+def evaluate(name: str, messages: pd.DataFrame, saved: dict, embeddings=None) -> dict:
+    is_scam = (messages["label"] == "scam").to_numpy()
+    scores = saved["model"].scores(messages["text"], embeddings)
+    levels = full_levels(messages, scores, saved["cutoffs"], saved["model"].known_words)
+    result = {"messages": len(messages), "scams": int(is_scam.sum())}
+    result |= system_metrics(is_scam, levels)
+    print_metrics(f"{name}, Medium or High", result["medium_or_high"])
+    print_metrics(f"{name}, High only", result["high_only"])
+    if "source" in messages:
+        table = level_table(messages, levels)
+        print("\n" + table.to_string())
+        result["levels"] = {" ".join(key): row.to_dict() for key, row in table.iterrows()}
+    else:
+        wrong = (np.isin(levels, ["medium", "high"]) != is_scam) & (levels != "not_sure")
+        for row, level in zip(messages[wrong].itertuples(), levels[wrong]):
+            print(f"  WRONG: {row.label} rated {level}: {row.text}")
+    return result
 
 
 def main() -> None:
     if REPORT_FILE.exists():
-        raise SystemExit("The test set was already used. See reports/final_test.json")
-
-    from transformers import AutoModelForSequenceClassification, AutoTokenizer
-
-    test = load_split("test")
-    is_scam = (test["label"] == "scam").to_numpy()
-    report = {"messages": len(test), "scams": int(is_scam.sum())}
-
-    def record(name: str, flagged) -> None:
-        metrics = calculate_metrics(is_scam, flagged)
-        report[name] = {**metrics, "flagged_by_source": flagged_by_source(test, flagged)}
-        print_metrics(name, metrics)
-
-    # The model before Malaysian data was added, with its own validation cut-off.
-    train, validation = load_split("train"), load_split("validation")
-    uci = train[train["source"] == "uci"]
-    old_model = build_model().fit(uci["text"], uci["label"] == "scam")
-    old_scores = old_model.predict_proba(validation["text"])[:, 1]
-    old_cutoffs = choose_cutoffs((validation["label"] == "scam").to_numpy(), old_scores)
-    record("baseline_uci_only", old_model.predict_proba(test["text"])[:, 1] >= old_cutoffs["medium"])
-
+        raise SystemExit(f"The test set was already used. See reports/{REPORT_FILE.name}")
     saved = joblib.load(MODEL_FILE)
-    started = time.time()
-    scores = saved["model"].predict_proba(test["text"])[:, 1]
-    report["baseline_ms_per_message"] = (time.time() - started) / len(test) * 1000
-    record("baseline", scores >= saved["cutoffs"]["medium"])
-
-    levels = full_levels(test, scores, saved["cutoffs"], saved["model"])
-    record("full_system", np.isin(levels, ["medium", "high"]))
-    record("full_system_high_only", levels == "high")
-    table = pd.crosstab([test["source"], test["label"]], levels)
-    print("\n" + table.to_string())
-    report["levels"] = {" ".join(key): row.to_dict() for key, row in table.iterrows()}
-
-    tokenizer = AutoTokenizer.from_pretrained(MODEL_DIR)
-    transformer = AutoModelForSequenceClassification.from_pretrained(MODEL_DIR)
-    cutoff = json.loads(TRANSFORMER_REPORT.read_text())["cutoffs"]["medium"]
-    started = time.time()
-    transformer_scores = predict(transformer, tokenizer, test["text"])
-    report["transformer_ms_per_message"] = (time.time() - started) / len(test) * 1000
-    record("transformer", transformer_scores >= cutoff)
-
+    test = load_split("test")
+    is_new = test["source"].isin(NEW_SOURCES)
+    report = {}
+    for name, part in {"new_test": test[is_new], "first_test_again": test[~is_new]}.items():
+        report[name] = evaluate(name, part, saved, embed_dataset(part["text"]))
+    report["written_exam"] = evaluate("written_exam", pd.read_csv(EXAM_FILE), saved)
     REPORT_FILE.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
 
 

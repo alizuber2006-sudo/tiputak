@@ -4,7 +4,7 @@ import html
 
 import streamlit as st
 
-from tiputak.analyzer import MAX_CHARACTERS, analyze
+from tiputak.analyzer import MAX_CHARACTERS, analyze, get_ready
 from tiputak.ocr import read_screenshot
 
 PAGE = {
@@ -12,6 +12,8 @@ PAGE = {
         "intro": "Got a suspicious message? Paste it here to check for signs of a scam.",
         "label": "Message",
         "check": "Check message",
+        "checking": "Checking...",
+        "loading": "Getting ready... The very first time, this downloads about 490 MB.",
         "examples": "Try an example",
         "upload": "Use a screenshot instead",
         "upload_label": "PNG, JPG or WebP, up to 5 MB",
@@ -29,6 +31,8 @@ PAGE = {
         "intro": "Dapat mesej yang mencurigakan? Tampal di sini untuk menyemak tanda-tanda scam.",
         "label": "Mesej",
         "check": "Semak mesej",
+        "checking": "Sedang menyemak...",
+        "loading": "Sedang bersedia... Kali pertama, ini memuat turun kira-kira 490 MB.",
         "examples": "Cuba contoh",
         "upload": "Guna tangkapan skrin",
         "upload_label": "PNG, JPG atau WebP, sehingga 5 MB",
@@ -132,7 +136,8 @@ with st.expander(words["upload"]):
 message = st.text_area(words["label"], key="message", height=160, max_chars=MAX_CHARACTERS)
 if st.button(words["check"], type="primary", width="stretch"):
     try:
-        st.session_state.result = analyze(message)
+        with st.spinner(words["checking"]):
+            st.session_state.result = analyze(message)
     except ValueError:
         st.session_state.pop("result", None)
         st.warning(words["empty"])
@@ -140,3 +145,7 @@ if st.button(words["check"], type="primary", width="stretch"):
 if "result" in st.session_state:
     show_result(st.session_state.result, words)
 st.caption(words["privacy"])
+
+# Load the models while the user is still reading the page, so the first check is quick.
+with st.spinner(words["loading"]):
+    get_ready()

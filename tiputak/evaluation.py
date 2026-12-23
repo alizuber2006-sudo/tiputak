@@ -19,11 +19,14 @@ def calculate_metrics(is_scam, flagged) -> dict:
     }
 
 
-def choose_cutoffs(is_scam, scores, medium_recall=0.90, high_precision=0.90) -> dict:
-    """Choose the scores at which Medium and High risk begin.
+def choose_cutoffs(
+    is_scam, scores, medium_recall=0.90, high_precision=0.90, low_recall=0.98
+) -> dict:
+    """Choose the scores at which each level begins.
 
     Medium: the highest cut-off that still catches 90% of scams.
     High: the lowest cut-off, at or above Medium, where 90% of flagged messages are scams.
+    Low: only 2% of scams score below this. Between Low and Medium we say "Not sure".
     """
     possible = np.unique(scores)
     results = [(c, calculate_metrics(is_scam, scores >= c)) for c in possible]
@@ -32,7 +35,8 @@ def choose_cutoffs(is_scam, scores, medium_recall=0.90, high_precision=0.90) -> 
     precise = [c for c, m in results if c >= medium and m["precision"] >= high_precision]
     if not precise:
         raise ValueError("No cut-off is precise enough to be called High risk")
-    return {"medium": float(medium), "high": float(min(precise))}
+    low = max(c for c, m in results if m["recall"] >= low_recall)
+    return {"low": float(low), "medium": float(medium), "high": float(min(precise))}
 
 
 def print_metrics(title: str, metrics: dict) -> None:

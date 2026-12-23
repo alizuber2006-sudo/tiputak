@@ -1,4 +1,4 @@
-"""The baseline model: TF-IDF features + logistic regression."""
+"""The word model: TF-IDF features + logistic regression. It is one half of model.py."""
 
 import html
 import re
@@ -7,9 +7,6 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import Pipeline, make_pipeline
 
-from tiputak.data import ROOT
-
-MODEL_FILE = ROOT / "models" / "baseline.joblib"
 
 
 def clean_text(text: str) -> str:

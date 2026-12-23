@@ -2,71 +2,97 @@
 
 Paste a suspicious message in English or Malay and get a risk rating, the warning signs, and safe next steps in the same language.
 
-**This is guidance, not a guarantee. It misses scams, especially Malaysian job scams (see [Results](#results)).**
+**This is guidance, not a guarantee. It still misses some scams and wrongly flags some genuine company messages (see [Results](#results)).**
 
 ![TipuTak? marking a fake parcel message as high risk](docs/demo.png)
 
 ## How it works
 
-1. **A model** (TF-IDF + logistic regression) scores how similar the wording is to known scams.
-2. **Written rules** in English and Malay look for signs such as OTP requests, upfront fees, fake bank links and pressure to act fast.
-3. The higher of the two becomes **Low**, **Medium** or **High**. If there is too little text it understands, the answer is **Not sure**.
+1. **Two small models** score the message, and we use the average. One counts telling words and word pairs. The other uses [multilingual-e5-small](https://huggingface.co/intfloat/multilingual-e5-small), a language model that turns a message into numbers describing its meaning, so it copes with new wording and with Malay.
+2. **Written rules** in English and Malay look for clear signs, such as asking for an OTP, "keep this secret", upfront fees and fake bank links.
+3. **High** and **Medium** need a high score or clear signs. **Low** needs a low score *and* no warning signs.
+4. When the model and rules disagree, the text is unclear, or a link is unknown, the answer is **Not sure** instead of a guess.
 
 Users can also upload a screenshot. The text is read in the server's memory and shown for correction before it is checked.
 
-Messages are not stored, and links are never opened.
+Everything runs on the computer that hosts the app. Messages are not stored, and links are never opened.
 
 ## Results
 
-These come from a test set opened once, after all choices were made: 1,254 messages, 66 of them scams. "Flagged" means Medium or High.
+"Flagged" means Medium or High. Every choice was made on the validation messages. Each test below was opened once, after that.
 
-| | Precision | Recall | F1 | False-alarm rate |
-|---|---|---|---|---|
-| Model, UCI data only | 53.1% | 77.3% | 63.0% | 3.8% |
-| Model, with Malaysian data | 59.3% | 72.7% | 65.3% | 2.8% |
-| **Model + rules (the website)** | **61.8%** | **83.3%** | **71.0%** | **2.9%** |
-| Fine-tuned multilingual DistilBERT | 49.5% | 81.8% | 61.7% | 4.6% |
+### New test: 1,637 real messages, 1,000 of them scams
 
-Counting only High as flagged, the website's precision is 85.5% and its recall 71.2%.
+Scam reports from many countries, genuine company notices, and Indonesian phone messages. The first version (commit `289068d`) took the same test.
 
-Confusion matrix for the website:
+| | Precision | Recall | F1 | False-alarm rate | Scams called Low |
+|---|---|---|---|---|---|
+| First version | 71.6% | 23.4% | 35.3% | 14.6% | 689 |
+| **Current version** | **90.3%** | **92.3%** | **91.3%** | **15.5%** | **16** |
+| Current version, High only | 95.4% | 82.2% | 88.3% | 6.3% | |
 
-| | Flagged | Not flagged |
+| Current version | Flagged | Not flagged |
 |---|---|---|
-| Really a scam | 55 | 11 |
-| Not a scam | 34 | 1,154 |
+| Really a scam | 923 | 77 |
+| Not a scam | 99 | 538 |
 
-The average hides a big difference between message types:
+The false alarms are not spread evenly:
 
-| Message type | Flagged by the website |
+| Message type | Flagged by the current version |
 |---|---|
-| UCI scams (British, 2000s) | 48 of 49 |
-| **Malaysian job scams** | **7 of 17** |
-| UCI adverts (not scams) | 28 of 64 |
-| Genuine Malaysian job posts | 3 of 17 |
-| Normal UCI messages | 3 of 907 |
-| Everyday Malay sentences | 0 of 200 |
+| Real scam reports | 864 of 933 |
+| Indonesian scams | 59 of 67 |
+| **Genuine company notices** | **56 of 89** |
+| Adverts in the scam reports | 28 of 83 |
+| Normal Indonesian messages | 8 of 305 |
+| Indonesian adverts | 7 of 160 |
 
-The transformer caught 8 of the 17 Malaysian scams, but also wrongly flagged 10 of the 17 genuine job posts. It took 21 minutes to train on a laptop CPU and is 520 MB, against 0.2 MB for the baseline. The website uses the baseline with rules because it had the best F1, is small, and can show its reasons.
+The genuine notices come from people who reported them as scams, and their names and dates were cut out ("expires in ."). That makes them harder than a complete message, but they show that company notices are the weakest area.
+
+### The first version's test again: 1,254 messages, 66 scams
+
+This set had been opened once before. It was not used to choose anything in the current version.
+
+| | Precision | Recall | F1 | False-alarm rate | Malaysian job scams caught |
+|---|---|---|---|---|---|
+| First version | 61.8% | 83.3% | 71.0% | 2.9% | 7 of 17 |
+| **Current version** | **63.4%** | **97.0%** | **76.6%** | **3.1%** | **16 of 17** |
+
+### Written exam: 53 messages, 27 scams
+
+[These messages](data/challenge/exam.csv) are **not real**. An AI (Claude) wrote them in English and Malay, in pairs such as a fake and a genuine bank alert, and locked them away before the current version was built.
+
+| | Scams caught | False alarms |
+|---|---|---|
+| First version | 10 of 27 | 2 of 26 |
+| **Current version** | **25 of 27** | **0 of 26** |
+
+Of the two it missed, one was a "wrong number" chat rated Low and the other was rated Not sure. The same author wrote the rules and this exam, so the real messages above are the fairer test.
 
 ## Limitations
 
-- **Scam labels are drafts.** An AI (Claude) labelled the 642 UCI spam messages using [the label guide](docs/label_guide.md). A person has not reviewed them yet. UCI "ham" was assumed to be legitimate.
-- **Malaysian data is very small.** There are 32 real scams, all about jobs. The 17 in the test set come from four conversations.
-- **The rules may look better than they are.** The dataset messages had been read before the rules were written, so the rules were not tested on completely unseen text.
-- **No scam type is shown.** There are too few labelled parcel, bank and investment scams to train or test it.
-- **Everyday Malay is not chat.** Those sentences come from Tatoeba, not real messages.
+- **Genuine company notices are often flagged**, as shown above. There are few public examples of real ones to learn from.
+- **Very little real Malay scam data.** There are only 32 real Malaysian scams, all about jobs. For the rest, the model relies on English and Indonesian examples having a similar meaning.
+- **Quiet scams are hard.** A "wrong number" or romance scam can look like a normal chat at first.
+- **Many labels come from AI.** The scam reports were labelled by their publishers with help from AI, and Claude labelled the 642 UCI spam messages using [the label guide](docs/label_guide.md). Some are wrong: we found genuine receipts labelled as scams.
+- **More than half of the new training messages were written by AI** (17,116 of 31,016). They come from Scam Shield, are used only for training, and never count in the real-message results.
+- **No scam type is shown.** The labels are not reliable enough yet.
 
 ## Mistakes and what they taught us
 
 - **A shortcut in the data.** UCI hides numbers in normal messages as `&lt;#&gt;`, and the model learned that mark as proof of safety. It is now treated as an ordinary number.
 - **A bad first split.** The first Malaysian split had no Malay scams in the test set. It was redone before any training.
-- **More data did not fix everything.** With Malaysian data, the model alone gave fewer false alarms but caught none of the 17 Malaysian test scams. The rules caught all 7 that the website flags.
-- **Genuine bank codes can be rated High.** "Your TAC is 482913 for RM50 transfer. Never share your TAC" is a false alarm, because the training data has no genuine bank messages.
+- **The first test set hid the biggest problem.** The first version scored 83% recall on mostly British texts from the 2000s, then caught only 23% of modern scams. A test only tells you about messages like the ones in it.
+- **"Free money" and "we will obtain your OTP" were rated Low.** Low only meant that nothing was recognised. Low now needs a low score and no warning signs.
+- **A genuine bank alert was rated Medium.** The training data had almost no genuine bank messages, so bank words alone looked suspicious.
+- **Another shortcut in the data.** The real scam reports had names and dates cut out, but normal messages did not, so the model learned "text with gaps = scam". We now cut the same gaps into half of the written normal messages.
+- **The model was jumpy.** Small training changes flipped borderline messages. Averaging five copies made it steadier.
 
-The best next step is more real Malaysian messages, not a bigger model.
+The best next step is more real Malaysian messages, both scams and genuine notices.
 
 ## Run it
+
+The first check downloads the language model (about 490 MB). After that it works without the internet.
 
 ```powershell
 py -3.12 -m venv .venv
@@ -93,12 +119,12 @@ python -m pip install -r requirements-dev.txt
 python -m tiputak.download_data
 python -m tiputak.malaysian_data
 python -m tiputak.build_dataset
-python -m tiputak.train_baseline
-python -m tiputak.train_transformer   # optional, slow on a CPU
+python -m tiputak.modern_data         # downloads about 15 MB of messages
+python -m tiputak.train_model         # about 20 minutes the first time
 python -m pytest
 ```
 
-Full numbers are in [reports/](reports/). The splits in `data/labels/` should not change.
+Full numbers are in [reports/](reports/). `python -m tiputak.train_transformer` repeats an older experiment that the website does not use. The splits in `data/labels/` should not change.
 
 ### Improve the data
 
@@ -113,11 +139,19 @@ python -m tiputak.add_message     # add a real message, with personal details re
 2. Sign in to [Streamlit Community Cloud](https://share.streamlit.io) and create an app from the repository.
 3. Choose `app.py` as the main file and Python 3.12 in the advanced settings.
 
+The app needs roughly 1 GB of memory because of the language model, so a free plan may be too small. This has not been tested.
+
 `packages.txt` lists the system libraries the screenshot reader needs there.
 
 ## Data and credits
 
 - [UCI SMS Spam Collection](https://archive.ics.uci.edu/dataset/228/sms+spam+collection) by Tiago A. Almeida and José María Gómez Hidalgo.
 - [OfferCheck](https://github.com/ShermaineYap/offercheck) by Shermaine Yap (MIT licence): 78 real Malaysian messages. Its made-up training messages are not used here.
+- [Scam Shield](https://huggingface.co/datasets/rasheq/scam-shield-sms) (CC BY 4.0), which includes:
+  - Agarwal et al., [Fishing for Smishing](https://doi.org/10.1145/3730567.3764431), ACM IMC 2025 (CC BY 4.0).
+  - Nahapetyan et al., On SMS Phishing Tactics and Infrastructure, IEEE S&P 2024 (MIT).
+  - Messages written by AI for that dataset.
+- [Indonesian SMS Spam Filtering](https://github.com/agustinustheo/indonesian-sms-spam-filtering) by Agustinus Theodorus and contributors, and the Indonesian SMS set by Ferdila Rahmi and Yudi Wibisono that it includes (both CC BY-SA 4.0).
+- [multilingual-e5-small](https://huggingface.co/intfloat/multilingual-e5-small) by Wang et al. (MIT).
 - [Tatoeba](https://tatoeba.org) (CC BY 2.0 FR): 500 Malay sentences. Each row in `data/labels/malay_everyday.csv` keeps its Tatoeba ID.
 - The three examples on the website were written for the demo and are not training data.

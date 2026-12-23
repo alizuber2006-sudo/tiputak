@@ -60,7 +60,7 @@ def test_metrics_match_a_hand_worked_example():
     assert metrics["accuracy"] == pytest.approx(6 / 8)
 
 
-def test_cutoffs_follow_the_two_rules():
+def test_cutoffs_follow_the_rules():
     is_scam = np.array([0, 0, 1, 0, 1, 1])
     scores = np.array([0.1, 0.2, 0.4, 0.5, 0.8, 0.9])
-    assert choose_cutoffs(is_scam, scores) == {"medium": 0.4, "high": 0.8}
+    assert choose_cutoffs(is_scam, scores) == {"low": 0.4, "medium": 0.4, "high": 0.8}

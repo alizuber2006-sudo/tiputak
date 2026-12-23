@@ -41,7 +41,7 @@ def main() -> None:
         if is_new_file:
             writer.writerow(["message_id", "text", "label", "scam_type", "language"])
         writer.writerow([make_message_id(text), text, label, scam_type, language])
-    print("Saved. Run python -m tiputak.train_baseline to retrain.")
+    print("Saved. Run python -m tiputak.train_model to retrain.")
 
 
 if __name__ == "__main__":

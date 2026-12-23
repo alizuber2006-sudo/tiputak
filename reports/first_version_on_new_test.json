@@ -1,0 +1,32 @@
+{
+  "new_test": {
+    "messages": 1637,
+    "scams": 1000,
+    "caught_scams": 234,
+    "missed_scams": 766,
+    "false_alarms": 93,
+    "correctly_not_flagged": 544,
+    "precision": 0.7155963302752294,
+    "recall": 0.234,
+    "f1": 0.35267520723436324,
+    "false_alarm_rate": 0.14599686028257458,
+    "scams_called_low": 689,
+    "messages_called_low": 907,
+    "not_sure": 403
+  },
+  "written_exam": {
+    "messages": 53,
+    "scams": 27,
+    "caught_scams": 10,
+    "missed_scams": 17,
+    "false_alarms": 2,
+    "correctly_not_flagged": 24,
+    "precision": 0.8333333333333334,
+    "recall": 0.37037037037037035,
+    "f1": 0.5128205128205128,
+    "false_alarm_rate": 0.07692307692307693,
+    "scams_called_low": 13,
+    "messages_called_low": 32,
+    "not_sure": 9
+  }
+}

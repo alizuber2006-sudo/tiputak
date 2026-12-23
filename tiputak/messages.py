@@ -13,6 +13,7 @@ LEVELS = {
 REASONS = {
     "en": {
         "secret_request": "Asks for an OTP, PIN or password",
+        "asks_code": "Asks for a code sent to your phone",
         "app_file": "Asks you to install an app file (APK)",
         "pay_first": "Asks for a fee or payment before you get something",
         "money_request": "Asks you to send money",
@@ -21,6 +22,16 @@ REASONS = {
         "mystery_contact": "Uses a mystery message or parcel problem to make you respond",
         "easy_money_job": "Promises easy work or daily pay",
         "guaranteed_profit": "Promises guaranteed profit",
+        "free_money": "Offers free money, gifts or aid",
+        "click_request": "Tells you to click a link",
+        "asks_details": "Asks for your account or personal details",
+        "fake_authority": "Accuses you of a crime or tells you to keep it secret",
+        "keep_secret": "Tells you to keep it secret from other people",
+        "safe_account": "Tells you to move your money to a \"safe\" account",
+        "gift_card": "Asks you to buy gift cards",
+        "new_number_cash": "Claims to have a new number and asks for money",
+        "easy_loan": "Offers a loan that sounds too easy",
+        "unknown_link": "Has a link to a site we do not recognise",
         "urgency": "Pushes you to act quickly",
         "fake_brand_link": "The link uses a known brand's name but is not its official site",
         "suspicious_link": "The link is shortened or looks unusual",
@@ -28,6 +39,7 @@ REASONS = {
     },
     "ms": {
         "secret_request": "Meminta OTP, PIN atau kata laluan",
+        "asks_code": "Meminta kod yang dihantar ke telefon anda",
         "app_file": "Meminta anda memasang fail aplikasi (APK)",
         "pay_first": "Meminta yuran atau bayaran terlebih dahulu",
         "money_request": "Meminta anda menghantar wang",
@@ -36,6 +48,16 @@ REASONS = {
         "mystery_contact": "Menggunakan mesej misteri atau masalah bungkusan supaya anda membalas",
         "easy_money_job": "Menjanjikan kerja mudah atau gaji harian",
         "guaranteed_profit": "Menjanjikan keuntungan yang dijamin",
+        "free_money": "Menawarkan wang, hadiah atau bantuan percuma",
+        "click_request": "Menyuruh anda klik pautan",
+        "asks_details": "Meminta maklumat akaun atau peribadi anda",
+        "fake_authority": "Menuduh anda melakukan jenayah atau menyuruh anda merahsiakannya",
+        "keep_secret": "Menyuruh anda merahsiakannya daripada orang lain",
+        "safe_account": "Menyuruh anda memindahkan wang ke akaun \"selamat\"",
+        "gift_card": "Meminta anda membeli kad hadiah",
+        "new_number_cash": "Mendakwa menggunakan nombor baru dan meminta wang",
+        "easy_loan": "Menawarkan pinjaman yang terlalu mudah",
+        "unknown_link": "Ada pautan ke laman yang kami tidak kenali",
         "urgency": "Mendesak anda supaya bertindak cepat",
         "fake_brand_link": "Pautan menggunakan nama jenama terkenal tetapi bukan laman rasminya",
         "suspicious_link": "Pautan dipendekkan atau kelihatan luar biasa",
@@ -73,11 +95,13 @@ CAREFUL_STEPS = {
 
 NOT_SURE_STEPS = {
     "en": [
-        "There is not enough text we understand to judge this message.",
+        "We cannot tell if this message is safe. It is unclear, has a link we do not know, or has only some signs of a scam.",
+        "Check with the sender another way, using a number or website you already trust.",
         "Paste the full message if you can. Until you are sure, do not click, pay or share details.",
     ],
     "ms": [
-        "Teks yang kami fahami tidak mencukupi untuk menilai mesej ini.",
+        "Kami tidak pasti sama ada mesej ini selamat. Teksnya kurang jelas, ada pautan yang kami tidak kenali, atau ada sedikit tanda scam.",
+        "Sahkan dengan penghantar melalui cara lain, guna nombor atau laman web yang anda sudah percayai.",
         "Tampal mesej penuh jika boleh. Selagi belum pasti, jangan klik, bayar atau kongsi maklumat.",
     ],
 }

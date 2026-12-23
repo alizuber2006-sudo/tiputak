@@ -1,0 +1,25 @@
+label,language,text
+scam,en,This is the bank's fraud team. Someone is trying to log in as you. Read me the 6 digits we just texted so I can stop them.
+legit,en,Your 6-digit login code is 482913. It expires in 5 minutes. Our staff will never ask you for it.
+scam,en,"We have detected a problem with your card. An officer will ring you soon, please have your PIN and CVV ready."
+legit,en,Your new debit card has been posted. Set your PIN at any of our ATMs. Never tell anyone your PIN.
+scam,en,Your refund of RM420 could not be processed. Reply with your card number and expiry date to receive it.
+legit,en,Your refund of RM42.90 for order 10233 has been approved and will reach your card in 5 to 7 working days.
+scam,en,This matter is confidential. Do not discuss it with your family or the bank branch until our officer has finished.
+legit,en,RM250.00 was transferred from your savings account to TAN MEI LING on 12 Mar. Not you? Call the number on the back of your card.
+scam,en,"To keep your savings safe, move them today to the secure account our officer will give you."
+legit,en,Scheduled maintenance: online banking will be unavailable from 1am to 4am this Sunday. You don't need to do anything.
+scam,en,"Hello dear, I found your profile and felt a connection. I work on an oil rig and will visit you soon, but customs is holding my gift for you."
+legit,en,"Hi Aunty, my flight lands at 6pm. No need to pick me up, I will take a Grab."
+scam,en,Our analysts share winning stock picks every morning. Last week members tripled their capital. Reply JOIN for the private group.
+legit,en,Your monthly unit trust statement is ready. Log in to the app as usual to read it. Investments can go down as well as up.
+scam,ms,Kami dari pusat khidmat bank. Pegawai kami akan menghubungi anda untuk mendapatkan nombor TAC bagi membatalkan transaksi.
+legit,ms,"Transaksi RM88.00 di Kedai Buku Jaya telah diluluskan. Jika bukan anda, hubungi nombor di belakang kad anda."
+scam,ms,Akaun awak ada masalah. Jangan bincang dengan sesiapa. Pindahkan semua simpanan ke akaun selamat yang kami beri.
+legit,ms,"Penyelenggaraan sistem pada Ahad, 1 pagi hingga 4 pagi. Perbankan dalam talian tidak dapat digunakan. Tiada tindakan diperlukan."
+scam,ms,Kerja sambilan guna telefon sahaja. Beri rating kedai online dan dapat RM30 setiap tugasan. Hubungi admin di Telegram.
+legit,ms,"Temu duga anda untuk jawatan kerani pada 14 Mei, 10 pagi di pejabat kami. Bawa salinan sijil. Tiada bayaran dikenakan."
+scam,ms,Bungkusan anda tidak dapat dihantar kerana alamat tidak lengkap. Bayar RM1.50 untuk penghantaran semula di www.pos-hantar-semula.top
+legit,ms,Bungkusan anda telah sampai dan diletakkan di pondok pengawal. Terima kasih kerana membeli dengan kami.
+scam,en,"hey its me, dropped my phone in the sink so using a friends. can u spot me 400 till friday? ill send the account"
+legit,en,"hey its me, phone battery dying. im at the mall entrance near the bakery, see you in 10"

@@ -20,6 +20,11 @@ def names(text):
         ("Tugas mudah sahaja, gaji sehari RM300", "easy_money_job"),
         ("Keuntungan dijamin setiap bulan", "guaranteed_profit"),
         ("Balas dalam masa 24 jam", "urgency"),
+        ("Our officer will call you to obtain your OTP", "secret_request"),
+        ("Pegawai kami akan menghubungi anda untuk mendapatkan nombor TAC", "secret_request"),
+        ("Do not discuss this matter with your family", "keep_secret"),
+        ("Move your savings to the safe account", "safe_account"),
+        ("Buy 3 Google Play cards and send me the codes", "gift_card"),
         ("Install wedding-invite.apk to see it", "app_file"),
     ],
 )
@@ -33,6 +38,8 @@ def test_warning_is_found(text, expected):
         "Never share your OTP or password with anyone.",
         "Jangan kongsi kata laluan anda dengan sesiapa.",
         "Do not give your PIN to callers.",
+        "Please enter the verification code 268534 to log in.",
+        "Our staff will never ask you for your OTP.",
     ],
 )
 def test_safety_advice_is_not_a_request(text):

@@ -4,12 +4,13 @@ import pandas as pd
 
 from tiputak.data import COLLECTED_FILE, DATASET_FILE, SPLIT_FILE
 from tiputak.malaysian_data import MALAYSIAN_SPLIT_FILE, load_malaysian_messages
+from tiputak.modern_data import MODERN_FILE
 from tiputak.split_data import SIMILARITY_CUTOFF, similarity_to
 
 COLUMNS = ["message_id", "text", "label", "source", "language"]
 
 
-def load_fixed_messages() -> pd.DataFrame:
+def load_older_messages() -> pd.DataFrame:
     """Load the UCI and Malaysian messages with their saved splits."""
     uci = pd.read_csv(DATASET_FILE, keep_default_na=False).drop_duplicates("message_id")
     uci = uci.assign(source="uci", language="en")
@@ -22,8 +23,15 @@ def load_fixed_messages() -> pd.DataFrame:
     return messages[messages["label"] != "unsure"][[*COLUMNS, "split"]]
 
 
-def load_split(name: str) -> pd.DataFrame:
-    messages = load_fixed_messages()
+def load_fixed_messages() -> pd.DataFrame:
+    """Load every message: the older ones and the newer ones from modern_data.py."""
+    newer = pd.read_csv(MODERN_FILE, keep_default_na=False)
+    messages = pd.concat([load_older_messages(), newer[[*COLUMNS, "split"]]], ignore_index=True)
+    return messages.drop_duplicates("message_id")
+
+
+def load_split(name: str, older_only: bool = False) -> pd.DataFrame:
+    messages = load_older_messages() if older_only else load_fixed_messages()
     chosen = messages[messages["split"] == name]
     if name == "train" and COLLECTED_FILE.exists():
         collected = pd.read_csv(COLLECTED_FILE, keep_default_na=False)

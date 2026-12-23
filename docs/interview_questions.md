@@ -31,3 +31,8 @@ Answer each question yourself before checking it with someone.
 1. Why does the user get to correct the text before it is checked?
 2. Why do we limit both the file size and the number of pixels?
 3. What kinds of screenshot would you expect the reader to get wrong?
+
+**Version 2: more data and a better model**
+1. The first version had 83% recall on its test, then caught 23% of modern scams. How can both be true?
+2. Why did we cut names and dates out of half of the normal training messages?
+3. Why may AI-written messages be used for training, but not to report accuracy on real messages?

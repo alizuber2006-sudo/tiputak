@@ -1,7 +1,8 @@
 """Fine-tune a small multilingual transformer, to compare with the baseline.
 
 It uses the same training messages, the same text cleaning and the same way of
-choosing cut-offs, so the comparison is fair. The website does not use this model.
+choosing cut-offs as the first version, so that comparison was fair. It uses only the older
+messages. The website does not use this model.
 """
 
 import json
@@ -41,7 +42,9 @@ def predict(model, tokenizer, texts) -> np.ndarray:
 
 def main() -> None:
     torch.manual_seed(42)
-    train, validation = load_split("train"), load_split("validation")
+    train, validation = (
+        load_split(name, older_only=True) for name in ["train", "validation"]
+    )
     labels = torch.tensor((train["label"] == "scam").to_numpy(), dtype=torch.long)
     texts = train["text"].tolist()
 
