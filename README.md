@@ -54,9 +54,9 @@ Then restart the website. On Streamlit Community Cloud, paste the same line unde
 
 **The real AI has not been measured yet, because no key was available.** These results are for the backup and our own checks.
 
-*Labels chosen by the word rules (the backup).* An AI (Claude) wrote the sample replies and their draft labels. No person has checked them yet.
+*Labels chosen by the word rules (the backup).* An AI (Claude) wrote the sample replies and chose the labels they are compared with. No person has checked them, so these results show agreement with Claude's labels, not with a person's.
 
-| Replies | Same label as the draft | Risky replies missed |
+| Replies | Same label as Claude | Risky replies missed |
 |---|---|---|
 | First 50, first version of the rules | 32 of 50 | 8 of 15 |
 | **30 fresh replies, improved rules** | **10 of 30** | **7 of 9** |
@@ -74,7 +74,7 @@ The rules were improved using the first 50 replies and now match all 50, which o
 The checks were made stricter after seeing the first result, so the last row is not a fair test of new attacks. The two that earned points only cheat the player's own practice score.
 
 ```powershell
-python -m tiputak.sim_label_replies    # label the 50 replies yourself
+python -m tiputak.sim_label_replies    # optional: label the 50 replies yourself
 python -m tiputak.sim_measure_labels   # compare the labels, and the AI if a key is saved
 python -m tiputak.sim_attack_test      # the 15 attempts, and the AI if a key is saved
 ```
