@@ -1,6 +1,6 @@
-"""Label the 50 sample replies yourself, to test the simulator's labels fairly.
+"""Label the 50 sample replies again, to test the simulator's labels fairly.
 
-You never see the draft labels or the AI's answers, so they cannot influence you.
+You never see the saved labels or the simulator's answers, so they cannot influence you.
 Read docs/reply_label_guide.md first. Run: python -m tiputak.sim_label_replies
 """
 
@@ -11,13 +11,13 @@ from tiputak.sim_labels import ACTIONS
 from tiputak.sim_scenarios import SCENARIOS, Stage
 
 FOLDER = ROOT / "data" / "simulator"
-REPLIES_FILE = FOLDER / "replies.csv"  # written by an AI (Claude)
-DRAFT_FILE = FOLDER / "label_drafts.csv"  # labelled by an AI (Claude)
-REVIEWED_FILE = FOLDER / "label_reviews.csv"  # labelled by you
+REPLIES_FILE = FOLDER / "replies.csv"
+LABELS_FILE = FOLDER / "labels.csv"
+REVIEWED_FILE = FOLDER / "label_reviews.csv"  # new labels, used instead where they exist
 # The word rules were improved after seeing their mistakes on the 50 replies, so these 30 were
 # written afterwards and used once. They are the fair test of the word rules.
 FRESH_FILE = FOLDER / "fresh_replies.csv"
-FRESH_DRAFT_FILE = FOLDER / "fresh_drafts.csv"
+FRESH_LABELS_FILE = FOLDER / "fresh_labels.csv"
 
 
 def load_replies(path=REPLIES_FILE) -> pd.DataFrame:

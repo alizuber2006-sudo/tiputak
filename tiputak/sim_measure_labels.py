@@ -1,6 +1,5 @@
-"""Measure how often the simulator's labels match a person's, and show every mistake.
+"""Measure how often the simulator picks the same label as the saved ones, and show every mistake.
 
-Your labels are used where they exist. Otherwise the draft labels are used, and the report says so.
 The real AI is measured only if a key is saved. Run: python -m tiputak.sim_measure_labels
 """
 
@@ -10,8 +9,8 @@ from collections.abc import Callable
 from tiputak.data import ROOT
 from tiputak.sim_ai import MODEL, AIUnavailable, connect, get_key, label_reply
 from tiputak.sim_label_replies import (
-    DRAFT_FILE,
-    FRESH_DRAFT_FILE,
+    LABELS_FILE,
+    FRESH_LABELS_FILE,
     FRESH_FILE,
     REVIEWED_FILE,
     find_stage,
@@ -74,16 +73,15 @@ def word_rules(text: str, stage, _language: str) -> str:
 
 
 def main() -> None:
-    replies, reviewed = load_replies(), load_labels(REVIEWED_FILE)
-    expected = load_labels(DRAFT_FILE) | reviewed
-    print(f"{len(expected)} replies, {len(reviewed)} labelled by a person (the rest are an AI's drafts)")
+    replies = load_replies()
+    expected = load_labels(LABELS_FILE) | load_labels(REVIEWED_FILE)
+    print(f"{len(expected)} labelled replies")
     report = {
-        "labelled_by_person": len(reviewed),
         "word_rules_fresh_30": measure(
             "Word rules, 30 fresh replies (fair test)",
             word_rules,
             load_replies(FRESH_FILE),
-            load_labels(FRESH_DRAFT_FILE),
+            load_labels(FRESH_LABELS_FILE),
         ),
         "word_rules_tuned_50": measure(
             "Word rules, the 50 replies used to improve them (NOT a fair test)", word_rules, replies, expected
