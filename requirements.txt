@@ -1,14 +1,18 @@
-# Everything the app needs.
-pandas>=2.2,<3
+# Everything the app needs. Each version is the exact one the app was tested with, because a
+# newer version can remove something we use (tokenizers 1.0 did, and it broke the website).
+pandas==2.3.3
+numpy==2.5.5
+scipy==1.18.1
+joblib==1.6.0
 scikit-learn==1.10.0  # must match the version that saved models/scam_model.joblib
-streamlit==1.69.0  # the version this was tested with
-fastapi>=0.115,<1
-uvicorn>=0.30,<1
-python-multipart>=0.0.18
-rapidocr-onnxruntime>=1.4,<2
+streamlit==1.69.0
+fastapi==0.168.4
+uvicorn==0.58.0
+python-multipart==0.0.37
+rapidocr-onnxruntime==1.4.4
 # These run the small language model (see tiputak/embeddings.py).
-onnxruntime>=1.18,<2
-tokenizers>=0.20
-huggingface_hub>=0.25
+onnxruntime==1.32.0
+tokenizers==0.23.3
+huggingface_hub==2.8.0
 # The Scam Simulator's AI. Without an API key, the simulator uses its script instead.
-anthropic>=2.25,<3
+anthropic==2.25.0
