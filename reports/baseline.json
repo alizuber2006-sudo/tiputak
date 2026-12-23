@@ -1,0 +1,134 @@
+{
+  "model_sha256": "083421d286f6c063436460562faf1d65283f08b0d5a43c5156f38d1bb16abee5",
+  "cutoffs": {
+    "low": 0.269398468826903,
+    "medium": 0.49862558112302874,
+    "high": 0.7975457131614196
+  },
+  "new_test": {
+    "messages": 1637,
+    "scams": 1000,
+    "medium_or_high": {
+      "precision": 0.9031311154598826,
+      "recall": 0.923,
+      "f1": 0.9129574678536103,
+      "false_alarm_rate": 0.1554160125588697,
+      "accuracy": 0.8924862553451436,
+      "caught_scams": 923,
+      "missed_scams": 77,
+      "false_alarms": 99,
+      "correctly_not_flagged": 538
+    },
+    "high_only": {
+      "precision": 0.9535962877030162,
+      "recall": 0.822,
+      "f1": 0.882921589688507,
+      "false_alarm_rate": 0.06279434850863422,
+      "accuracy": 0.8668295662797801,
+      "caught_scams": 822,
+      "missed_scams": 178,
+      "false_alarms": 40,
+      "correctly_not_flagged": 597
+    },
+    "scams_called_low": 16,
+    "messages_called_low": 424,
+    "not_sure": 191,
+    "scams_caught_likely_range": [
+      0.9048101038917084,
+      0.9379523399042055
+    ],
+    "safe_messages": {
+      "messages": 394,
+      "false_alarms": 64,
+      "false_alarm_rate": 0.16243654822335024,
+      "likely_range": [
+        0.12930452440255671,
+        0.20208766786692942
+      ]
+    }
+  },
+  "first_test": {
+    "messages": 1254,
+    "scams": 66,
+    "medium_or_high": {
+      "precision": 0.6336633663366337,
+      "recall": 0.9696969696969697,
+      "f1": 0.7664670658682635,
+      "false_alarm_rate": 0.031144781144781145,
+      "accuracy": 0.9688995215311005,
+      "caught_scams": 64,
+      "missed_scams": 2,
+      "false_alarms": 37,
+      "correctly_not_flagged": 1151
+    },
+    "high_only": {
+      "precision": 0.875,
+      "recall": 0.7424242424242424,
+      "f1": 0.8032786885245902,
+      "false_alarm_rate": 0.005892255892255892,
+      "accuracy": 0.9808612440191388,
+      "caught_scams": 49,
+      "missed_scams": 17,
+      "false_alarms": 7,
+      "correctly_not_flagged": 1181
+    },
+    "scams_called_low": 1,
+    "messages_called_low": 1038,
+    "not_sure": 115,
+    "scams_caught_likely_range": [
+      0.8960728112941316,
+      0.9916502649240535
+    ],
+    "safe_messages": {
+      "messages": 1124,
+      "false_alarms": 22,
+      "false_alarm_rate": 0.019572953736654804,
+      "likely_range": [
+        0.012960640927937158,
+        0.029458081701197996
+      ]
+    }
+  },
+  "written_exam": {
+    "messages": 53,
+    "scams": 27,
+    "medium_or_high": {
+      "precision": 1.0,
+      "recall": 0.9259259259259259,
+      "f1": 0.9615384615384616,
+      "false_alarm_rate": 0.0,
+      "accuracy": 0.9622641509433962,
+      "caught_scams": 25,
+      "missed_scams": 2,
+      "false_alarms": 0,
+      "correctly_not_flagged": 26
+    },
+    "high_only": {
+      "precision": 1.0,
+      "recall": 0.6296296296296297,
+      "f1": 0.7727272727272727,
+      "false_alarm_rate": 0.0,
+      "accuracy": 0.8113207547169812,
+      "caught_scams": 17,
+      "missed_scams": 10,
+      "false_alarms": 0,
+      "correctly_not_flagged": 26
+    },
+    "scams_called_low": 1,
+    "messages_called_low": 23,
+    "not_sure": 5,
+    "scams_caught_likely_range": [
+      0.7663002270926939,
+      0.9794457783026164
+    ],
+    "safe_messages": {
+      "messages": 26,
+      "false_alarms": 0,
+      "false_alarm_rate": 0.0,
+      "likely_range": [
+        0.0,
+        0.12873304380462175
+      ]
+    }
+  }
+}

@@ -46,3 +46,14 @@ def print_metrics(title: str, metrics: dict) -> None:
     print("                     flagged   not flagged")
     print(f"  really a scam      {metrics['caught_scams']:>7}   {metrics['missed_scams']:>11}")
     print(f"  not a scam         {metrics['false_alarms']:>7}   {metrics['correctly_not_flagged']:>11}")
+
+
+def likely_range(count: int, total: int) -> list[float]:
+    """The range the true rate is probably in (95% Wilson interval). Small tests give wide ones."""
+    if not total:
+        return [0.0, 1.0]
+    z, rate = 1.96, count / total
+    middle = rate + z**2 / (2 * total)
+    spread = z * np.sqrt(rate * (1 - rate) / total + z**2 / (4 * total**2))
+    size = 1 + z**2 / total
+    return [max(0.0, float((middle - spread) / size)), min(1.0, float((middle + spread) / size))]

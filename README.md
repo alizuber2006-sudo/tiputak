@@ -163,6 +163,7 @@ Full numbers are in [reports/](reports/). `python -m tiputak.train_transformer` 
 python -m tiputak.review_labels   # check the draft labels
 python -m tiputak.add_message     # add a real message, with personal details removed
 python -m tiputak.label_tricks    # label tricks to test the Scam X-ray
+python -m tiputak.save_baseline   # check that the saved old model still behaves the same
 ```
 
 ## Deploy for free
